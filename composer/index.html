@@ -27,7 +27,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 /* Section nav on desktop: quiet list. Current section is ink, the rest mid gray. */
 .toc-rail{display:none}
 .toc-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.toc-link{display:block;font-size:0.82rem;line-height:1.6;font-weight:400;color:#767676;text-decoration:none}
+.toc-link{display:block;font-size:0.82rem;line-height:1.6;font-weight:400;color:#555;text-decoration:none}
 .toc-link[aria-current]{color:#111;font-weight:600}
 @media (hover:hover) and (pointer:fine){.toc-link:hover{color:var(--ink)}}
 @media (min-width:1200px){
@@ -37,7 +37,6 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 /* Page column: same as the live writing and skills pages */
 .case{max-width:600px;margin:0 auto;padding:72px 40px 120px}
 header.overview{display:block}
-.kicker{font-size:0.82rem;font-weight:400;line-height:1.6;color:var(--mid);margin:0 0 8px}
 h1{font-family:var(--sans);font-size:1.45rem;font-weight:600;letter-spacing:-0.03em;line-height:1.25;margin:0 0 28px;text-wrap:balance}
 .lede{font-size:0.9rem;font-weight:400;line-height:1.75;color:var(--ink);margin:0 0 14px}
 
@@ -77,13 +76,6 @@ strong{font-weight:600}
 .uc-day{display:block;font-size:0.78rem;line-height:1.4;font-weight:500;color:var(--mid);margin-bottom:4px}
 .usecase > p{margin:0 0 14px}
 .decision:first-of-type,.beat:first-of-type{margin-top:24px}
-
-/* Loom placeholder */
-.loom-box{margin-top:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;border:1px dashed #d4d6da;border-radius:10px;background:#fafafa;color:#555;text-align:center;padding:24px;user-select:none}
-.loom-box .play{width:40px;height:40px;border-radius:50%;border:1px solid #d4d6da;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.loom-box .play svg{margin-left:2px}
-.loom-box .t{font-size:0.85rem;font-weight:600;color:#1d1f20}
-.loom-box .s{font-size:0.78rem;color:#6b7280}
 
 /* Pixel-faithful Klaviyo Composer UI windows (zero artificial highlight rectangles) */
 .ui{
@@ -336,7 +328,7 @@ strong{font-weight:600}
 }
 
 @media print{
-  .back,.toc-rail{display:none !important}
+  .back,.toc-rail,.gifbtn{display:none !important}
 }
 /* v8: hover popovers float over the content instead of sitting in flow */
 .ui .tip.tip-float{position:absolute;left:58%;top:calc(100% + 9px);margin:0;z-index:4;white-space:nowrap;border-color:#dfe2e6;box-shadow:0 10px 24px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.08)}
@@ -386,11 +378,11 @@ strong{font-weight:600}
 /* v15: GIF playback. Each GIF plays once when it scrolls into view, then rests on its last frame. Subtle replay control. */
 .gifplayer{position:relative}
 .gifplayer img{display:block;width:100%;height:auto}
-.gifbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border:1px solid #e1e3e6;border-radius:999px;background:rgba(255,255,255,.92);color:#3a3d42;font:500 12px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06);opacity:0;transition:opacity 150ms ease-out,color 120ms ease}
+.gifbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border:1px solid #f0f0f0;border-radius:999px;background:rgba(255,255,255,.92);color:#555;font-family:inherit;font-size:12px;font-weight:400;line-height:1;cursor:pointer;box-shadow:none;opacity:0;transition:opacity 150ms ease-out,color 120ms ease}
 .gifplayer.paused .gifbtn,.gifplayer:hover .gifbtn,.gifbtn:focus-visible{opacity:1}
 @media (hover:none){.gifplayer.ended .gifbtn{opacity:1}}
 .gifbtn:hover{color:#111}
-.gifbtn:focus-visible{outline:2px solid #111;outline-offset:2px}
+.gifbtn:focus-visible{outline:1px solid #111;outline-offset:3px}
 .gifbtn svg{width:12px;height:12px;display:block}
 @media (prefers-reduced-motion:reduce){.gifbtn{transition:none}}
 
@@ -502,7 +494,7 @@ strong{font-weight:600}
 @media (max-width:600px){#press-and-links .links a{grid-template-columns:minmax(0,1fr) 1rem;gap:2px 12px;padding:12px 0}#press-and-links .lk-src{grid-column:1 / -1}}
 
 /* Image and GIF captions, same subtle style as the Attribution design board caption */
-.shot-cap,.cap,.shot>figcaption{margin-top:10px;font-size:0.78rem;line-height:1.5;color:var(--mid)}
+.shot .shot-cap,.shot .cap,.shot>figcaption{margin:10px 0 0;font-size:0.78rem;line-height:1.5;color:var(--mid)}
 </style>
 </head>
 <body>
@@ -526,7 +518,6 @@ strong{font-weight:600}
 <p class="back"><a href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
 
 <header class="overview" id="overview">
-  <p class="kicker">2026 to present · Flows and campaigns</p>
   <h1>Composer: a co-working agent for marketers</h1>
   <p class="lede">I led design for Composer, Klaviyo’s marketing agent, from alpha to GA, February to October 2026, including its audit, analysis, and artifact generation patterns. We built it as a co-worker for marketers. It speeds up the work they already do, shows its work, and leaves every customer-facing change for them to approve.</p>
 </header>
@@ -549,7 +540,7 @@ strong{font-weight:600}
   <ol class="arc">
     <li>
       <span class="dot" aria-hidden="true"></span>
-      <div class="when"><span class="stage">Alpha</span><span class="date">Mar 24, 2026<br>23 customers</span></div>
+      <div class="when"><span class="stage">Alpha</span><span class="date">Mar 2026<br>23 customers</span></div>
       <div class="body">
         <p>Three of us built a working chat prototype on a real model for 23 alpha customers. From day one, Composer proposed and the marketer approved every change. Testing live answers meant we could rewrite the audit format in an afternoon.</p>
         <div class="own">
@@ -563,7 +554,7 @@ strong{font-weight:600}
     </li>
     <li>
       <span class="dot" aria-hidden="true"></span>
-      <div class="when"><span class="stage">Beta</span><span class="date">Jun 30, 2026<br>45 customers</span></div>
+      <div class="when"><span class="stage">Beta</span><span class="date">Jun 2026<br>45 customers</span></div>
       <div class="body">
         <p>Expanded to 45 customers across flows, campaigns, forms, and segments, with weekly live testing to tighten response quality and tone.</p>
         <p>I partnered with engineering on Braintrust evals to cut hallucinations. I treat evals like a usability test. They show whether an answer fits how a marketer actually thinks, as well as whether it works.</p>
@@ -577,7 +568,7 @@ strong{font-weight:600}
     </li>
     <li>
       <span class="dot" aria-hidden="true"></span>
-      <div class="when"><span class="stage">GA</span><span class="date">Oct 6, 2026<br>Available to all paid customers</span></div>
+      <div class="when"><span class="stage">GA</span><span class="date">Oct 2026<br>Available to all paid customers</span></div>
       <div class="body">
         <p>Shipped to all paid customers with inline citations and scheduled tasks. Marketers still review every change before it goes live.</p>
         <div class="own">

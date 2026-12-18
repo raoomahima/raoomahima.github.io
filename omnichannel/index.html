@@ -27,7 +27,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 /* Section nav on desktop: quiet list. Current section is ink, the rest mid gray. */
 .toc-rail{display:none}
 .toc-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.toc-link{display:block;font-size:0.82rem;line-height:1.6;font-weight:400;color:#767676;text-decoration:none}
+.toc-link{display:block;font-size:0.82rem;line-height:1.6;font-weight:400;color:#555;text-decoration:none}
 .toc-link[aria-current]{color:#111;font-weight:600}
 @media (hover:hover) and (pointer:fine){.toc-link:hover{color:var(--ink)}}
 @media (min-width:1200px){
@@ -77,13 +77,6 @@ strong{font-weight:600}
 .uc-day{display:block;font-size:0.78rem;line-height:1.4;font-weight:500;color:var(--mid);margin-bottom:4px}
 .usecase > p{margin:0 0 14px}
 .decision:first-of-type,.beat:first-of-type{margin-top:24px}
-
-/* Loom placeholder */
-.loom-box{margin-top:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;border:1px dashed #d4d6da;border-radius:10px;background:#fafafa;color:#555;text-align:center;padding:24px;user-select:none}
-.loom-box .play{width:40px;height:40px;border-radius:50%;border:1px solid #d4d6da;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.loom-box .play svg{margin-left:2px}
-.loom-box .t{font-size:0.85rem;font-weight:600;color:#1d1f20}
-.loom-box .s{font-size:0.78rem;color:#6b7280}
 
 /* Pixel-faithful Klaviyo Composer UI windows (zero artificial highlight rectangles) */
 .ui{
@@ -200,7 +193,7 @@ strong{font-weight:600}
 
 /* Impact & What marketers say: gray #f7f7f7 code-snippet-style cards at bottom */
 #impact .impact-card{background:#f7f7f7;border-radius:8px;padding:18px 20px 20px;margin-top:18px}
-#impact .metrics{display:grid;grid-template-columns:1fr;gap:24px;margin:2px 0 18px}
+#impact .metrics{display:grid;grid-template-columns:1fr;gap:24px;margin:2px 0 0}
 #impact .mc .num{font-size:2.1rem;line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin-bottom:5px;font-variant-numeric:tabular-nums}
 #impact .mc p{font-size:0.9rem;line-height:1.6;font-weight:500;margin:0}
 #impact .mc .src{font-size:0.8rem;line-height:1.55;color:var(--mid);margin-top:3px}
@@ -336,7 +329,7 @@ strong{font-weight:600}
 }
 
 @media print{
-  .back,.toc-rail{display:none !important}
+  .back,.toc-rail,.gifbtn{display:none !important}
 }
 /* v8: hover popovers float over the content instead of sitting in flow */
 .ui .tip.tip-float{position:absolute;left:58%;top:calc(100% + 9px);margin:0;z-index:4;white-space:nowrap;border-color:#dfe2e6;box-shadow:0 10px 24px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.08)}
@@ -389,11 +382,11 @@ strong{font-weight:600}
 /* v15: GIF playback. Each GIF plays once when it scrolls into view, then rests on its last frame. Subtle replay control. */
 .gifplayer{position:relative}
 .gifplayer img{display:block;width:100%;height:auto}
-.gifbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border:1px solid #e1e3e6;border-radius:999px;background:rgba(255,255,255,.92);color:#3a3d42;font:500 12px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06);opacity:0;transition:opacity 150ms ease-out,color 120ms ease}
+.gifbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border:1px solid #f0f0f0;border-radius:999px;background:rgba(255,255,255,.92);color:#555;font-family:inherit;font-size:12px;font-weight:400;line-height:1;cursor:pointer;box-shadow:none;opacity:0;transition:opacity 150ms ease-out,color 120ms ease}
 .gifplayer.paused .gifbtn,.gifplayer:hover .gifbtn,.gifbtn:focus-visible{opacity:1}
 @media (hover:none){.gifplayer.ended .gifbtn{opacity:1}}
 .gifbtn:hover{color:#111}
-.gifbtn:focus-visible{outline:2px solid #111;outline-offset:2px}
+.gifbtn:focus-visible{outline:1px solid #111;outline-offset:3px}
 .gifbtn svg{width:12px;height:12px;display:block}
 @media (prefers-reduced-motion:reduce){.gifbtn{transition:none}}
 
@@ -544,7 +537,7 @@ strong{font-weight:600}
 .qcard-web .q-meta{font-size:0.73rem;line-height:1.45;color:#6b7280;margin-top:2px}
 
 /* Image and GIF captions, same subtle style as the Attribution design board caption */
-.shot-cap,.cap,.shot>figcaption{margin-top:10px;font-size:0.78rem;line-height:1.5;color:var(--mid)}
+.shot .shot-cap,.shot .cap,.shot>figcaption{margin:10px 0 0;font-size:0.78rem;line-height:1.5;color:var(--mid)}
 </style>
 </head>
 <body>
@@ -568,7 +561,7 @@ strong{font-weight:600}
 <p class="back"><a href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
 
 <header class="overview" id="overview">
-  <p class="kicker">2025 to 2026 · Flows and campaigns</p>
+  <p class="kicker">Flows and campaigns</p>
   <h1>Omnichannel campaign builder: four channels in one canvas</h1>
   <p class="lede">As Lead Product Designer in the campaigns space at Klaviyo, I led the cross-channel follow-up message experience and helped set the direction for omnichannel orchestration across email, SMS, push, and WhatsApp. Instead of building a separate campaign for every channel and audience, marketers plan, schedule, and measure multi-day promotions from one canvas.</p>
 </header>
@@ -596,14 +589,14 @@ strong{font-weight:600}
     </li>
     <li>
       <span class="dot" aria-hidden="true"></span>
-      <div class="when"><span class="stage">Beta</span><span class="date">Jun 24, 2025<br>Announced at K:LDN</span></div>
+      <div class="when"><span class="stage">Beta</span><span class="date">Jun 2025<br>Announced at K:LDN</span></div>
       <div class="body">
         <p>Klaviyo announced the Omnichannel Campaign Builder in beta at K:LDN, bringing email, SMS/RCS, push, and WhatsApp onto one multi-day canvas.</p>
       </div>
     </li>
     <li>
       <span class="dot" aria-hidden="true"></span>
-      <div class="when"><span class="stage">GA</span><span class="date">Sep 25, 2025<br>Opened to all Klaviyo customers</span></div>
+      <div class="when"><span class="stage">GA</span><span class="date">Sep 2025<br>Opened to all Klaviyo customers</span></div>
       <div class="body">
         <p>The builder opened to all Klaviyo customers, so any team could plan, schedule, and measure a multi-day promotion across channels from one canvas.</p>
         <div class="own">
@@ -630,7 +623,7 @@ strong{font-weight:600}
     </li>
     <li>
       <span class="dot" aria-hidden="true"></span>
-      <div class="when"><span class="stage">Now</span><span class="date">2026 to present</span></div>
+      <div class="when"><span class="stage">Now</span><span class="date">Oct 2026 to present</span></div>
       <div class="body">
         <p>I own omnichannel orchestration and marketing automation design. I’m leading design strategy to modernize the builder UI with scalable patterns, and working on making omnichannel and campaign orchestration AI-first.</p>
       </div>
@@ -651,8 +644,7 @@ strong{font-weight:600}
   <div class="beat">
     <h3>Follow-ups that skip people who already engaged</h3>
     <p>I led the cross-channel follow-up message experience, which increased placed order rate by 30% across 2.3K+ accounts. From any message card on the canvas, shown here on the Terraza launch campaign, a marketer adds a follow-up on another channel such as SMS and picks an engagement filter like Not opened. The message filters are set up automatically, so people who already engaged are skipped and marketers don’t have to build those audience filters by hand.</p>
-    <div class="shot gifshot"><div class="gifplayer"><img src="assets/omnichannel-followup-sms-poster.png" data-gif="assets/omnichannel-followup-sms.gif" data-end="assets/omnichannel-followup-sms-end.png" data-dur="5800" alt="Adding a follow-up text message from an email card on the Terraza omnichannel launch canvas, filtered to people who did not open the previous email." width="960" height="478" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div></div>
-    <p class="shot-cap">Adding an SMS follow-up to the Terraza launch email. The message filters are already set to skip people who opened.</p>
+    <div class="shot gifshot"><div class="gifplayer"><img src="assets/omnichannel-followup-sms-poster.png" data-gif="assets/omnichannel-followup-sms.gif" data-end="assets/omnichannel-followup-sms-end.png" data-dur="5800" alt="Adding a follow-up text message from an email card on the Terraza omnichannel launch canvas, filtered to people who did not open the previous email." width="960" height="478" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div><p class="shot-cap">Adding an SMS follow-up to the Terraza launch email. The message filters are already set to skip people who opened.</p></div>
   </div>
 
   <div class="beat">
@@ -681,25 +673,24 @@ strong{font-weight:600}
       <div class="mc">
         <div class="num">30%</div>
         <p>Lift in revenue and placed order rate from cross-channel follow-up messages, across 2.3K+ accounts</p>
-        <div class="src">Direct scope, follow-up messages I designed</div>
+        <div class="src">Klaviyo</div>
       </div>
       <div class="mc">
         <div class="num">$8M+</div>
         <p>Attributed revenue and 53K+ orders from follow-up messages</p>
-        <div class="src">Direct scope, follow-up messages I designed</div>
+        <div class="src">Klaviyo</div>
       </div>
       <div class="mc">
         <div class="num">Nearly 50%</div>
         <p>Quarter-over-quarter increase in multichannel campaigns (Q2 2026)</p>
-        <div class="src">Klaviyo Q2 2026 earnings call, platform figure</div>
+        <div class="src">Klaviyo Q2 2026 earnings call</div>
       </div>
       <div class="mc">
         <div class="num">48%</div>
         <p>Increase in messages and decision-point actions on marketing flows (Q2 2026)</p>
-        <div class="src">Klaviyo Q2 2026 earnings call, platform figure</div>
+        <div class="src">Klaviyo Q2 2026 earnings call</div>
       </div>
     </div>
-    <p class="note">Follow-up message metrics reflect the experience I led directly. Q2 2026 multichannel and flow figures are public Klaviyo platform adoption numbers, not personal results.</p>
   </div>
 </section>
 
