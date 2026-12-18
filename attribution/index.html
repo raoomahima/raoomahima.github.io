@@ -18,12 +18,15 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1
 a{color:inherit}
 a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
-/* Back link, as on the live writing and skills pages */
-.back{font-size:0.9rem;margin-bottom:48px}
-.back a,.back a:visited{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
-.back a svg{width:16px;height:16px;flex-shrink:0;display:block}
-.back a span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--light)}
-.back a:hover span,.back a:focus-visible span{color:var(--ink);text-decoration-color:var(--ink)}
+/* Back link: plain text, same gray as inactive sidebar links. The arrow hangs left so "Back" lines up with the section labels. */
+.back{font-size:0.82rem;margin-bottom:48px}
+.back a,.back a:visited{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;border-radius:0;background:transparent;color:#555;font-weight:400;line-height:1.4;text-decoration:none;transition:color 120ms ease}
+.back a svg{width:14px;height:14px;flex-shrink:0;display:block}
+.back a span{text-decoration:none}
+.back a:hover,.back a:focus-visible,.back a:hover span,.back a:focus-visible span{color:var(--ink);background:transparent;text-decoration:none}
+.back-rail{margin:0 0 30px}
+.back-rail a{margin-left:-20px}
+@media (min-width:1200px){.case > .back{display:none}}
 
 /* Section nav on desktop: quiet list. Current section is ink, the rest mid gray. */
 .toc-rail{display:none}
@@ -33,6 +36,9 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.toc-link:hover{color:var(--ink)}}
 @media (min-width:1200px){
   .toc-rail{display:block;position:fixed;top:72px;left:40px;width:200px}
+}
+@media (min-width:1600px){
+  .toc-rail{left:calc(50% - 560px)}
 }
 
 /* Page column: same as the live writing and skills pages */
@@ -232,16 +238,6 @@ strong{font-weight:600}
 .ui .pop-float .pop-g{display:grid}
 @media (max-width:600px){.ui .pop.pop-float{width:236px;max-width:236px}}
 .ui .cur{z-index:6}
-/* Back to home: plain text link matching sidebar navigation */
-.back a,.back a:visited{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;border-radius:0;background:transparent;color:#767676;font-size:0.8125rem;font-weight:400;line-height:1.4;text-decoration:none;transition:color 120ms ease}
-.back a span{text-decoration:none}
-.back a svg{width:14px;height:14px;flex-shrink:0;display:block}
-.back a:hover,.back a:focus-visible{color:var(--ink);background:transparent}
-.back-rail{margin:0 0 20px}
-@media (min-width:1200px){.case > .back{display:none}}
-/* v12: sidebar back button and active nav */
-.back-rail{margin:0 0 22px}
-@media (min-width:1200px){.case > .back{display:none}}
 /* v13: Draft the fix citation hover, close icon */
 .ui .pg-chat .cur-draft{left:64%;top:48%}
 .ui .pg-chat .pop.pop-draft{left:0;right:auto;top:calc(100% + 14px);width:248px}
@@ -324,17 +320,6 @@ strong{font-weight:600}
 .q-story-by strong{font-weight:600;display:block}
 .q-story-by span{color:#6b7280;font-size:0.74rem}
 
-/* Back to home: plain text link matching sidebar navigation */
-.back a,.back a:visited{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;border-radius:0;background:transparent;color:#767676;font-size:0.8125rem;font-weight:400;line-height:1.4;text-decoration:none;transition:color 120ms ease}
-.back a span{text-decoration:none}
-.back a svg{width:14px;height:14px;flex-shrink:0;display:block}
-.back a:hover,.back a:focus-visible{color:var(--ink);background:transparent}
-.back-rail{margin:0 0 20px}
-@media (min-width:1200px){.case > .back{display:none}}
-/* v12: sidebar back button and active nav */
-.back-rail{margin:0 0 22px}
-@media (min-width:1200px){.case > .back{display:none}}
-
 /* v17: mobile Back to home spacing, identical across case studies */
 @media (max-width:767px){
   .case{padding-top:32px}
@@ -390,7 +375,7 @@ strong{font-weight:600}
     <li><strong>High stakes for changing settings.</strong> Attribution changes apply historically across an entire account and can take up to 36 hours to recalculate. As Klaviyo’s product team put it in the Q3 2024 release walkthrough: “I don’t want to make a broad sweeping change until I’m confident it’s right.”</li>
     <li><strong>Noisy engagement signals.</strong> Email security scanners, SMS link previews, and Apple Mail Privacy Protection (MPP) opens inflate click and open credit unless marketers can filter them out.</li>
   </ul>
-  <p>The core design question was simple: how do we let someone change how credit is counted without making them doubt every number they have already reported?</p>
+  <p>The core design question was how to let someone change how credit is counted without making them doubt every number they have already reported.</p>
 </section>
 
 <section id="process">
@@ -548,21 +533,44 @@ strong{font-weight:600}
 
 <script>
 (function(){
-  /* Active sidebar TOC */
   var links=[].slice.call(document.querySelectorAll('.toc-link'));
   var ids=[];links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(ids.indexOf(id)<0)ids.push(id);});
   var els=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
-  function pick(){
-    var line=window.innerHeight*0.3,act=els[0];
-    els.forEach(function(e){var t=e.getBoundingClientRect().top;if(t<=line){if(act&&Math.abs(t-act.getBoundingClientRect().top)<4&&'#'+e.id!==location.hash)return;act=e;}});
-    var doc=document.documentElement,max=Math.max(doc.scrollHeight,document.body.scrollHeight)-window.innerHeight;
-    if(max>0&&window.scrollY>=max-4){for(var i=els.length-1;i>=0;i--){if(els[i].getBoundingClientRect().top<window.innerHeight){act=els[i];break;}}}
-    links.forEach(function(a){if(a.getAttribute('href')==='#'+act.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  var lock=false, lockTimer=null;
+  function setCurrent(id){
+    links.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   }
+  function pick(){
+    if(lock||!els.length)return;
+    var line=88, act=els[0];
+    els.forEach(function(e){if(e.getBoundingClientRect().top<=line)act=e;});
+    var doc=document.documentElement, max=Math.max(doc.scrollHeight,document.body.scrollHeight)-window.innerHeight;
+    if(max<=0||window.scrollY>=max-2)act=els[els.length-1];
+    setCurrent(act.id);
+  }
+  function release(){
+    if(!lock)return;
+    lock=false;
+    clearTimeout(lockTimer);
+    window.removeEventListener('scrollend', release);
+    pick();
+  }
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      var id=a.getAttribute('href').slice(1);
+      if(!document.getElementById(id))return;
+      setCurrent(id);
+      lock=true;
+      clearTimeout(lockTimer);
+      window.removeEventListener('scrollend', release);
+      window.addEventListener('scrollend', release);
+      lockTimer=setTimeout(release, 1600);
+    });
+  });
   window.addEventListener('scroll',pick,{passive:true});
   window.addEventListener('resize',pick);
   window.addEventListener('load',pick);
-  window.addEventListener('hashchange',function(){setTimeout(pick,50);});
+  window.addEventListener('hashchange',function(){if(!lock)setTimeout(pick,50);});
   pick();
 })();
 </script>
