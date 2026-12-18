@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omnichannel campaign builder: four channels in one canvas · Mahima Rao</title>
+<meta name="description" content="How I led the cross-channel follow-up message experience and helped shape omnichannel orchestration across email, SMS, push, and WhatsApp at Klaviyo.">
+<style>
+:root{
+  --bg:#ffffff;--ink:#000000;--mid:#555555;--light:#aaaaaa;--line:#f0f0f0;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:clamp(17px,0.35vw + 13px,20px);scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-synthesis:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+/* Back link, as on the live writing and skills pages */
+.back{font-size:0.9rem;margin-bottom:48px}
+.back a,.back a:visited{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
+.back a svg{width:16px;height:16px;flex-shrink:0;display:block}
+.back a span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--light)}
+.back a:hover span,.back a:focus-visible span{color:var(--ink);text-decoration-color:var(--ink)}
+
+/* Section nav on desktop: quiet list. Current section is ink, the rest mid gray. */
+.toc-rail{display:none}
+.toc-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc-link{display:block;font-size:0.82rem;line-height:1.6;font-weight:400;color:#767676;text-decoration:none}
+.toc-link[aria-current]{color:#111;font-weight:600}
+@media (hover:hover) and (pointer:fine){.toc-link:hover{color:var(--ink)}}
+@media (min-width:1200px){
+  .toc-rail{display:block;position:fixed;top:72px;left:40px;width:200px}
+}
+
+/* Page column: same as the live writing and skills pages */
+.case{max-width:600px;margin:0 auto;padding:72px 40px 120px}
+header.overview{display:block}
+.kicker{font-size:0.82rem;font-weight:400;line-height:1.6;color:var(--mid);margin:0 0 8px}
+h1{font-family:var(--sans);font-size:1.45rem;font-weight:600;letter-spacing:-0.03em;line-height:1.25;margin:0 0 28px;text-wrap:balance}
+.lede{font-size:0.9rem;font-weight:400;line-height:1.75;color:var(--ink);margin:0 0 14px}
+
+section{margin-top:72px;scroll-margin-top:32px}
+h2{font-family:var(--sans);font-size:1.2rem;font-weight:600;letter-spacing:-0.025em;line-height:1.3;color:var(--ink);margin:0 0 14px;text-wrap:balance}
+h3{font-size:1.04rem;line-height:1.38;font-weight:600;letter-spacing:-0.02em;margin:0 0 8px;color:var(--ink);text-wrap:balance}
+h4{font-size:0.9rem;line-height:1.5;font-weight:600;margin:0 0 6px;color:var(--ink);text-wrap:balance}
+p{font-size:0.9rem;font-weight:400;line-height:1.75;margin:0 0 14px;color:var(--ink)}
+p:last-child{margin-bottom:0}
+
+ul{margin:0 0 14px;padding-left:1.25rem}
+li{font-size:0.9rem;font-weight:400;line-height:1.75;margin-bottom:8px;color:var(--ink)}
+li:last-child{margin-bottom:0}
+strong{font-weight:600}
+
+/* Process: single unified timeline with shipping dates and Mahima's specific work */
+.arc{list-style:none;margin:28px 0 0;padding:0}
+.arc>li{display:grid;grid-template-columns:1fr;gap:6px;position:relative;padding:0 0 32px 24px}
+.arc>li:last-child{padding-bottom:0}
+.arc>li::before{content:"";position:absolute;left:0;margin-left:3px;top:24px;bottom:-4px;width:1px;background:var(--line)}
+.arc>li:last-child::before{display:none}
+.arc .when{padding-right:0}
+.arc .stage{display:block;font-size:0.9rem;line-height:1.5;font-weight:600;color:var(--ink)}
+.arc .date{display:block;font-size:0.8rem;line-height:1.55;color:var(--mid);margin-top:2px}
+.arc .dot{position:absolute;left:0;margin-left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.arc>li:last-child .dot{background:var(--ink)}
+.arc .body{padding-left:0}
+.arc .body p+p{margin-top:12px}
+
+/* Decisions & stacked Interactions beats */
+.decision,.beat{margin-top:44px}
+.persona-card{margin:20px 0 36px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:#fafaf9}
+.persona-card .pk{display:block;font-size:0.78rem;line-height:1.4;font-weight:500;color:var(--mid);margin-bottom:4px}
+.persona-card p{margin:0;font-size:0.88rem;line-height:1.65;color:var(--ink)}
+.usecase{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.usecase:first-of-type{margin-top:28px;padding-top:0;border-top:0}
+.uc-day{display:block;font-size:0.78rem;line-height:1.4;font-weight:500;color:var(--mid);margin-bottom:4px}
+.usecase > p{margin:0 0 14px}
+.decision:first-of-type,.beat:first-of-type{margin-top:24px}
+
+/* Loom placeholder */
+.loom-box{margin-top:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;border:1px dashed #d4d6da;border-radius:10px;background:#fafafa;color:#555;text-align:center;padding:24px;user-select:none}
+.loom-box .play{width:40px;height:40px;border-radius:50%;border:1px solid #d4d6da;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.loom-box .play svg{margin-left:2px}
+.loom-box .t{font-size:0.85rem;font-weight:600;color:#1d1f20}
+.loom-box .s{font-size:0.78rem;color:#6b7280}
+
+/* Pixel-faithful Klaviyo Composer UI windows (zero artificial highlight rectangles) */
+.ui{
+  --ui-font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --c-ink:#1d1f20;--c-body:#2d3033;--c-muted:#767a80;--c-line:#e5e7eb;--c-row:#eff1f3;
+  --c-surf:#f4f6f8;--c-pill:#eaeced;--c-rec:#4a4862;--c-blue:#2f63c8;--c-blue-bg:#e1f1fe;--c-sel:#4c72b8;
+  position:relative;isolation:isolate;margin:18px 0 0;background:#fff;
+  border:1px solid #e4e6ea;border-radius:10px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);
+  overflow:hidden;font-family:var(--ui-font);color:var(--c-ink);font-size:12.5px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;user-select:none;
+}
+.ui *{box-sizing:border-box}
+.ui p{font:inherit;color:var(--c-body);margin:0}
+.ui b,.ui strong{font-weight:600;color:var(--c-ink)}
+.ui svg{display:inline-block;vertical-align:middle;flex:none}
+.ui .ic-s{width:11px;height:11px}
+.ui .ic-b{width:13px;height:13px}
+.ui .ic-c{width:11px;height:11px}
+.ui .ic-sp{width:13px;height:13px;color:#6c6a84;vertical-align:-2px;margin-right:3px}
+.ui .ic-fb{width:13.5px;height:13.5px}
+.ui .ic-inf{width:13.5px;height:13.5px}
+.ui .ic-st{width:14px;height:14px;color:#767a80}
+
+/* Top bar */
+.ui .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--c-row);font-size:12px;font-weight:600;color:var(--c-ink);background:#fff}
+.ui .bar-l{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.ui .bar-r{display:inline-flex;align-items:center;gap:12px;color:#373a3d;font-weight:500;font-size:11.5px;flex:none}
+.ui .bar-r span{display:inline-flex;align-items:center;gap:4px}
+.ui .nbadge{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:#2563eb;color:#fff;font-size:9.5px;font-weight:600;font-variant-numeric:tabular-nums;margin-left:1px}
+.ui .body{padding:18px 20px 18px}
+.ui .muted{color:var(--c-muted)}
+.ui .blk{margin-top:15px}
+.ui .blk-h{font-size:12px;font-weight:600;color:var(--c-ink);margin-bottom:8px;font-variant-numeric:tabular-nums}
+
+/* Performance table matching audit-summary-performance-table.png */
+.ui .tbl-wrap{border:1px solid #eceef0;border-radius:8px;overflow-x:auto;background:#fff}
+.ui table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.4}
+.ui th{font-weight:600;text-align:right;background:var(--c-surf);color:var(--c-ink);padding:8px 9px;vertical-align:bottom;border-bottom:1px solid #eceef0}
+.ui th:first-child,.ui td:first-child{text-align:left}
+.ui td{padding:8px 9px;text-align:right;border-bottom:1px solid #f2f4f6;color:var(--c-ink);font-variant-numeric:tabular-nums;vertical-align:top}
+.ui tr:last-child td{border-bottom:0}
+.ui .fn{margin-top:10px;font-size:11.5px;line-height:1.5;color:#373a3d}
+
+/* Inline citation pills matching Klaviyo */
+.ui .cite{display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 4px;border-radius:5px;background:var(--c-surf);color:var(--c-ink);font-weight:500;font-size:11.5px;line-height:1.45;vertical-align:baseline}
+.ui .cite.active{background:var(--c-pill)}
+.ui .cite .ci{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:3px;background:#dbeafe;color:#2563eb;flex:none}
+.ui .cite .ci.sms{background:#e0f2fe;color:#0284c7}
+.ui .cite .ci.tpl{background:#fce7f3;color:#db2777}
+.ui .tbl-cite{display:inline-flex;align-items:flex-start;gap:5px;padding:2px 6px 2px 4px;border-radius:5px;background:var(--c-surf);color:var(--c-ink);font-weight:400;line-height:1.35}
+.ui .tbl-cite .ci{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:3px;background:#dbeafe;color:#2563eb;flex:none;margin-top:1px}
+.ui .tbl-cite .ci.sms{background:#e0f2fe;color:#0284c7}
+
+/* Recommendations & action links */
+.ui .rec{margin-top:14px}
+.ui .rec-h{display:block;line-height:1.5}
+.ui .rec-n{font-weight:600;color:var(--c-ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.ui .rec-a{display:inline;color:var(--c-rec);font-weight:500;text-decoration:underline;text-decoration-color:rgba(74,72,98,.42);text-underline-offset:2.5px;text-decoration-thickness:1px}
+.ui .rec-a.hov{background:var(--c-pill);padding:2px 6px;border-radius:5px;text-decoration:none;color:var(--c-ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ui .tip{display:inline-block;background:#fff;border:1px solid #e4e6ea;border-radius:7px;padding:5px 10px;font-size:11.5px;font-weight:500;color:var(--c-ink);box-shadow:0 3px 10px rgba(16,24,40,.1);margin-bottom:6px;margin-left:18px}
+
+/* Feedback & timestamp bar */
+.ui .fb{display:inline-flex;align-items:center;gap:10px;color:#525860;margin-top:12px;font-size:11.5px}
+.ui .fb .ts{color:var(--c-muted);font-variant-numeric:tabular-nums;margin-left:2px}
+
+/* Citation preview popover matching citation-flow-preview.png */
+.ui .pop{width:248px;background:#fff;border:1px solid #e4e6ea;border-radius:10px;box-shadow:0 4px 16px rgba(16,24,40,.11),0 1px 3px rgba(16,24,40,.06);font-size:11.5px;overflow:hidden;margin-bottom:10px;margin-left:14px}
+.ui .pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;background:var(--c-surf);border-bottom:1px solid var(--c-row);font-size:11px;color:#373a3d}
+.ui .pop-hl{display:inline-flex;align-items:center;gap:5px;font-weight:500}
+.ui .pop-v{color:var(--c-blue);font-weight:500}
+.ui .pop-b{padding:11px 12px 12px}
+.ui .pop-t{font-size:12px;font-weight:600;color:var(--c-ink);line-height:1.35}
+.ui .pop-g{display:grid;grid-template-columns:68px 1fr;gap:7px 10px;margin-top:10px;font-size:11px;line-height:1.4;align-items:start}
+.ui .pop-g .k{color:var(--c-muted)}
+.ui .pop-g .v{color:var(--c-ink)}
+.ui .live-pill{display:inline-block;padding:1px 7px;border-radius:4px;background:#dafbe7;color:#15803d;font-size:10.5px;font-weight:500}
+
+/* Unified split-pane Draft proposal window matching read-only-draft-proposal.png */
+.ui .split-pane{display:grid;grid-template-columns:1fr 158px;align-items:stretch}
+.ui .split-left{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--c-line)}
+.ui .split-right{display:flex;flex-direction:column;min-width:0;background:#fff}
+.ui .chip{display:inline-block;flex:none;padding:1.5px 6px;border-radius:4px;font-size:10px;font-weight:500;background:#e8f1ff;color:#2f63c8}
+.ui .btn{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:6px;font-size:10.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+.ui .btn.dark{background:#1d1f20;color:#fff}
+.ui .btn.ghost{color:#1d1f20;font-weight:500;padding:5px 5px}
+.ui .banner{display:flex;align-items:center;gap:7px;background:var(--c-blue-bg);color:var(--c-ink);font-size:10.8px;line-height:1.4;padding:8px 12px;border-bottom:1px solid #cce4fb}
+.ui .canvas{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 12px 20px;background-color:#fafbfc;background-image:radial-gradient(#dcdfe4 1px,transparent 1px);background-size:12px 12px}
+.ui .node{position:relative;background:#fff;border:1px solid #e2e4e8;border-radius:8px;font-size:10.5px;line-height:1.38;box-shadow:0 1px 2px rgba(16,24,40,.05);overflow:hidden}
+.ui .node.trig{background:#1d1f20;color:#fff;border-color:#1d1f20;padding:9px 11px}
+.ui .node.trig .nk{display:inline-flex;align-items:center;gap:4px;color:#b4a7f5;font-size:10px;font-weight:500;margin-bottom:3px}
+.ui .node.sel{border:1.5px solid var(--c-sel);box-shadow:0 0 0 3px rgba(76,114,184,.14),0 2px 6px rgba(16,24,40,.06)}
+.ui .node.sel .nh{background:var(--c-blue-bg);padding:8px 11px;border-bottom:1px solid #d4e8fc}
+.ui .node.sel .nk{display:inline-flex;align-items:center;gap:4px;color:#2f63c8;font-size:10px;font-weight:500}
+.ui .node.sel .nt{font-weight:600;color:var(--c-ink);font-size:11px;margin-top:2px}
+.ui .node.sel .nb{padding:8px 11px 9px;background:#fff;color:var(--c-body)}
+.ui .node-tags{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+.ui .tag-q{display:inline-block;padding:1px 6px;border-radius:4px;background:#f3f5f7;color:#525860;font-size:9.8px;font-weight:500}
+.ui .tag-live{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:4px;background:#f3f5f7;border:1px solid #e2e5e9;color:#525860;font-size:9.8px;font-weight:500}
+.ui .tag-live::before{content:"";width:5px;height:5px;border-radius:50%;background:#16a34a}
+.ui .node.split{padding:8px 11px}
+.ui .node.split .nk{display:inline-flex;align-items:center;gap:4px;color:var(--c-muted);font-size:10px}
+.ui .node.split .nt{font-weight:600;color:var(--c-ink);font-size:11px;margin-top:1px}
+.ui .conn{width:1px;height:18px;background:#cfd4dc}
+
+/* Show your work & Progress steps */
+.ui .syw-h{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:var(--c-ink);font-variant-numeric:tabular-nums;margin-top:14px}
+.ui .step{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12.5px;line-height:1.4}
+.ui .step .sv{color:var(--c-ink);font-weight:400}
+.ui .step .sn{color:var(--c-muted);font-weight:400}
+.ui .pstep{display:inline-flex;align-items:center;gap:6px;color:var(--c-muted);font-size:12px}
+.ui .bubble{display:inline-block;background:var(--c-surf);color:var(--c-ink);border-radius:10px;padding:7px 12px;font-size:12px;line-height:1.4}
+.ui .user{display:flex;justify-content:flex-end;margin-bottom:14px}
+
+/* Impact & What marketers say: gray #f7f7f7 code-snippet-style cards at bottom */
+#impact .impact-card{background:#f7f7f7;border-radius:8px;padding:18px 20px 20px;margin-top:18px}
+#impact .metrics{display:grid;grid-template-columns:1fr;gap:24px;margin:2px 0 18px}
+#impact .mc .num{font-size:2.1rem;line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin-bottom:5px;font-variant-numeric:tabular-nums}
+#impact .mc p{font-size:0.9rem;line-height:1.6;font-weight:500;margin:0}
+#impact .mc .src{font-size:0.8rem;line-height:1.55;color:var(--mid);margin-top:3px}
+#impact .note{font-size:0.82rem;line-height:1.6;color:var(--mid);margin:0}
+
+#what-marketers-say .quotes{display:grid;gap:12px;margin-top:18px}
+#what-marketers-say .quote{background:#f7f7f7;border-radius:8px;padding:16px 18px}
+#what-marketers-say .quote .q{font-size:0.9rem;line-height:1.75;color:var(--ink);margin:0 0 8px}
+#what-marketers-say .quote .by{font-size:0.82rem;line-height:1.6;color:var(--ink)}
+#what-marketers-say .quote .by span{color:var(--mid)}
+#what-marketers-say .quote .src{font-size:0.8rem;line-height:1.55;color:var(--mid);margin-top:2px}
+
+@media (max-width:900px){
+  html{font-size:17px}
+  .case{max-width:540px;padding:56px 32px 96px}
+}
+@media (max-width:600px){
+  .shot,.shot.wide{padding:12px;border-radius:12px}
+  .ui .pg{grid-template-columns:1fr;min-height:0}
+  .ui .pg-prev{border-right:0;border-bottom:1px solid var(--c-line)}
+  .ui .pg-flow{margin-left:0;align-self:center}
+  .ui .pg-canvas{padding:22px 12px 22px;align-items:center}
+  .ui .phone{display:none}
+  .ui .pg-top{padding:0 10px}
+  .ui .pg-crumb .nm{max-width:150px}
+}
+@media (max-width:380px){
+  html{font-size:15px}
+  .case{padding:32px 16px 56px}
+}
+
+/* Gray app frame behind every visualization, so each reads as an in-app screenshot */
+.shot{margin:18px 0 0;background:#f4f5f6;border:1px solid #eceef0;border-radius:14px;padding:24px}
+.shot>.ui{margin:0}
+.beat .gifshot + .gifshot{margin-top:16px}
+.gifshot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #e6e8eb;background:#fff}
+.shot.wide{padding:28px}
+
+/* Mouse cursor on hover-state mockups */
+.ui .curw{position:relative}
+.ui .cur{position:absolute;width:20px;height:20px;pointer-events:none;z-index:3;filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.22));overflow:visible}
+.ui .cur-hand{width:20px;height:20px}
+.ui .cite.curw{position:relative}
+.ui .cur-cite{left:62%;top:38%}
+.ui .cur-rec{left:62%;top:58%}
+.ui .cur-syw{left:calc(100% + 7px);top:52%}
+.ui .syw-h{position:relative}
+.ui .rec-h .cur-row{left:46%;top:55%}
+
+/* Draft the fix: full in-app page, flow preview on the left, Composer chat on the right */
+.ui .pg{display:grid;grid-template-columns:minmax(0,1fr) 312px;align-items:stretch;min-height:520px}
+.ui .pg-prev{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--c-line);background:#fafbfc}
+.ui .pg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;height:46px;background:#fff;border-bottom:1px solid var(--c-row);font-size:12.5px}
+.ui .pg-crumb{display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
+.ui .pg-crumb .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ui .pg-acts{display:inline-flex;align-items:center;gap:8px;flex:none}
+.ui .pg .btn{font-size:12px;padding:6px 11px}
+.ui .pg .btn.ghost{display:inline-flex;align-items:center;gap:5px}
+.ui .pg-canvas{position:relative;flex:1;background-color:#fafbfc;background-image:radial-gradient(#dcdfe4 1px,transparent 1px);background-size:14px 14px;padding:34px 20px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.ui .pg-flow{display:flex;flex-direction:column;align-items:center;margin-left:44px}
+.ui .pg .node{font-size:11.5px}
+.ui .pg .node.trig{width:214px;padding:10px 12px}
+.ui .pg .node.sel{width:214px}
+.ui .pg .node.split{width:160px}
+.ui .pg .conn{height:26px}
+.ui .phone{position:absolute;top:150px;right:26px;width:196px;background:#fff;border:1px solid #e2e4e8;border-radius:12px;box-shadow:0 2px 10px rgba(16,24,40,.07);overflow:hidden;font-size:11.5px}
+.ui .phone-h{display:flex;align-items:center;gap:6px;padding:10px 12px;font-weight:600;color:var(--c-ink);border-bottom:1px solid var(--c-row)}
+.ui .phone-s{background:#f1f3f5;padding:10px 10px 14px;margin:10px 10px 0;border-radius:14px 14px 0 0}
+.ui .phone-n{height:9px;width:46px;border-radius:6px;background:#1d1f20;margin:-4px auto 12px}
+.ui .phone-c{height:8px;width:22px;border-radius:4px;background:#fff;margin-bottom:6px}
+.ui .phone-b{width:78%;height:14px;border-radius:7px;background:#fff}
+.ui .phone-m{margin:12px 10px 0;background:#fff;border:1px solid #eceef0;border-radius:10px;padding:10px 10px;line-height:1.45;color:var(--c-ink)}
+.ui .phone-m a{color:#2f63c8;text-decoration:none;word-break:break-all}
+.ui .phone-f{padding:26px 12px 12px}
+.ui .pg-zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;background:#fff;border:1px solid #e2e4e8;border-radius:7px;overflow:hidden;font-size:13px;line-height:1;color:#373a3d}
+.ui .pg-zoom span{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.ui .pg-zoom span+span{border-top:1px solid var(--c-row)}
+.ui .pg-chat{display:flex;flex-direction:column;min-width:0;background:#fff}
+.ui .pg-chat .bar{height:46px;padding:0 16px}
+.ui .pg-chat-b{flex:1;padding:20px 18px 16px;font-size:12.5px;line-height:1.55}
+.ui .pg-in{margin:0 14px 14px;display:flex;align-items:center;gap:8px;border:1px solid #e2e4e8;border-radius:10px;padding:9px 11px;color:#8a8f96;font-size:12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.ui .pg-in .sp{flex:1}
+
+/* Process: what we did and what I owned in each stage */
+.arc .own{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.arc .own-k{display:block;font-size:0.8rem;line-height:1.55;font-weight:600;color:var(--ink);margin-bottom:4px}
+.arc .own ul{margin:0;padding-left:1.15rem}
+.arc .own li{margin-bottom:4px}
+/* Wide draft page: stays in the column up to 1199px, breaks out to the right on large screens */
+@media (min-width:1200px){
+  .shot.wide{width:min(940px, calc(50vw + 220px))}
+}
+@media (min-width:601px) and (max-width:979px){
+  .ui .pg{grid-template-columns:1fr;min-height:0}
+  .ui .pg-prev{border-right:0;border-bottom:1px solid var(--c-line)}
+  .ui .pg-flow{margin-left:0;align-self:center}
+  .ui .pg-canvas{align-items:center}
+  .ui .phone{display:none}
+}
+
+@media (max-width:600px){
+  .ui .pg-acts .btn.ghost{display:none}
+  .ui .pg-top{gap:6px}
+  .ui .pg-chat .bar{padding:0 12px}
+  .ui .pg .node.trig,.ui .pg .node.sel{width:200px}
+  .ui .pg-zoom{display:none}
+  html{font-size:16px;scroll-behavior:auto}
+  .case{max-width:100%;padding:40px 20px 64px}
+  h1{font-size:1.3rem}
+  h2{font-size:1.12rem}
+  h3{font-size:0.98rem}
+  h4{font-size:0.86rem}
+  p,.back,.lede,li,#what-marketers-say .quote .q{font-size:0.85rem}
+  #impact .impact-card{padding:14px 14px 18px}
+  #what-marketers-say .quote{padding:14px 14px}
+  .ui .body{padding:14px 14px 15px}
+  .ui .bar-r .hide-sm{display:none}
+  .ui table{font-size:10px}
+  .ui th,.ui td{padding:6px 5px}
+  .ui .split-pane{grid-template-columns:1fr}
+  .ui .split-left{border-right:0}
+  .ui .split-right{display:none}
+  .ui .pop{width:auto;max-width:260px;margin-left:0}
+}
+@media (max-width:600px){
+  .shot,.shot.wide{padding:12px;border-radius:12px}
+  .ui .pg{grid-template-columns:minmax(0,1fr);min-height:0}
+  .ui .pg-prev{border-right:0;border-bottom:1px solid var(--c-line)}
+  .ui .pg-flow{margin-left:0;align-self:center}
+  .ui .pg-canvas{padding:22px 12px 22px;align-items:center}
+  .ui .phone{display:none}
+  .ui .pg-top{padding:0 10px}
+}
+
+@media print{
+  .back,.toc-rail{display:none !important}
+}
+/* v8: hover popovers float over the content instead of sitting in flow */
+.ui .tip.tip-float{position:absolute;left:58%;top:calc(100% + 9px);margin:0;z-index:4;white-space:nowrap;border-color:#dfe2e6;box-shadow:0 10px 24px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.08)}
+.ui .pop.pop-float{display:block;position:absolute;left:-6px;top:calc(100% + 22px);margin:0;z-index:4;white-space:normal;text-align:left;font-weight:400;line-height:1.45;border-color:#dfe2e6;box-shadow:0 14px 32px rgba(16,24,40,.16),0 3px 8px rgba(16,24,40,.08)}
+.ui .pop-float .pop-h{display:flex}
+.ui .pop-float .pop-b{display:block}
+.ui .pop-float .pop-t{display:block}
+.ui .pop-float .pop-g{display:grid}
+@media (max-width:600px){.ui .pop.pop-float{width:236px;max-width:236px}}
+.ui .cur{z-index:6}
+/* Back to home: plain text link matching sidebar navigation */
+.back a,.back a:visited{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;border-radius:0;background:transparent;color:#767676;font-size:0.8125rem;font-weight:400;line-height:1.4;text-decoration:none;transition:color 120ms ease}
+.back a span{text-decoration:none}
+.back a svg{width:14px;height:14px;flex-shrink:0;display:block}
+.back a:hover,.back a:focus-visible{color:var(--ink);background:transparent}
+.back-rail{margin:0 0 20px}
+@media (min-width:1200px){.case > .back{display:none}}
+/* v12: sidebar back button and active nav */
+.back-rail{margin:0 0 22px}
+@media (min-width:1200px){.case > .back{display:none}}
+/* v13: Draft the fix citation hover, close icon */
+.ui .pg-chat .cur-draft{left:64%;top:48%}
+.ui .pg-chat .pop.pop-draft{left:0;right:auto;top:calc(100% + 14px);width:248px}
+.ui .ic-x{display:block;width:15px;height:15px;color:#373a3d}
+/* v14: Draft the fix matches the column width; preview and chat stack so both stay readable */
+.shot.wide{padding:24px}
+@media (min-width:1200px){.shot.wide{width:auto}}
+.ui .pg{grid-template-columns:minmax(0,1fr);min-height:0}
+.ui .pg-prev{border-right:0;border-bottom:1px solid var(--c-line)}
+.ui .pg-flow{margin-left:4px;align-self:flex-start}
+.ui .pg-canvas{padding:30px 20px 28px;align-items:flex-start;min-height:400px}
+.ui .node.sel.hov{overflow:visible}
+.ui .cur-node{left:62%;top:50%}
+.ui .pg-canvas .phone{display:block;position:absolute;top:128px;left:auto;right:10px;width:196px;z-index:5;border-color:#dfe2e6;box-shadow:0 14px 32px rgba(16,24,40,.16),0 3px 8px rgba(16,24,40,.08)}
+@media (max-width:600px){
+  .shot.wide{padding:12px}
+  .ui .pg-flow{margin-left:0;align-self:center}
+  .ui .pg-canvas{padding:22px 12px 22px;align-items:center;min-height:0}
+  .ui .pg-canvas .phone{position:relative;top:auto;left:auto;width:220px;max-width:100%;margin:18px auto 0}
+}
+/* v14: keep the flow name readable in the narrower preview header */
+@media (min-width:601px){.ui .pg-top{padding:0 10px;gap:6px;font-size:12px}.ui .pg-acts .btn.ghost{display:none}}
+/* v14: Impact beside What marketers say */
+.bottom-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:72px;align-items:start}
+.bottom-pair section{margin-top:0;min-width:0}
+#impact .metrics{gap:18px}
+#impact .impact-card{margin-top:18px}
+@media (max-width:899px){.bottom-pair{grid-template-columns:minmax(0,1fr);gap:0}.bottom-pair section+section{margin-top:72px}}
+
+/* v15: GIF playback. Each GIF plays once when it scrolls into view, then rests on its last frame. Subtle replay control. */
+.gifplayer{position:relative}
+.gifplayer img{display:block;width:100%;height:auto}
+.gifbtn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border:1px solid #e1e3e6;border-radius:999px;background:rgba(255,255,255,.92);color:#3a3d42;font:500 12px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06);opacity:0;transition:opacity 150ms ease-out,color 120ms ease}
+.gifplayer.paused .gifbtn,.gifplayer:hover .gifbtn,.gifbtn:focus-visible{opacity:1}
+@media (hover:none){.gifplayer.ended .gifbtn{opacity:1}}
+.gifbtn:hover{color:#111}
+.gifbtn:focus-visible{outline:2px solid #111;outline-offset:2px}
+.gifbtn svg{width:12px;height:12px;display:block}
+@media (prefers-reduced-motion:reduce){.gifbtn{transition:none}}
+
+/* v15: quote cards shown the way they ran, matching the article-excerpt cards on raomahima.com case pages */
+#what-marketers-say .quotes{gap:12px}
+#what-marketers-say .qcard{position:relative;margin:0;padding:18px;background:#fff;border:1px solid #e7e7e4;border-radius:12px;transition:border-color 150ms ease-out}
+@media (hover:hover) and (pointer:fine){#what-marketers-say .qcard:hover{border-color:#cfcec8}}
+#what-marketers-say .qcard:has(.qcard-link:focus-visible){outline:2px solid #111;outline-offset:2px}
+#what-marketers-say .qcard-site{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.75rem;line-height:1.4;color:#6b6a65;margin:0 0 10px}
+#what-marketers-say .qcard blockquote{margin:0;padding:0;border:0}
+#what-marketers-say .qcard-text p{margin:0;font-size:0.9rem;line-height:1.65;color:var(--ink)}
+#what-marketers-say .qcard-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:14px;font-size:0.8125rem;line-height:1.45}
+#what-marketers-say .qcard-link{color:var(--ink);font-weight:600;text-decoration:none}
+#what-marketers-say .qcard-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+#what-marketers-say .qcard-link:focus-visible{outline:none}
+#what-marketers-say .qcard-role,#what-marketers-say .qcard-date{color:#6b6a65}
+#what-marketers-say .qcard-date{flex-basis:100%}
+@media (prefers-reduced-motion:reduce){#what-marketers-say .qcard{transition:none}}
+@media (max-width:600px){#what-marketers-say .qcard{padding:14px}#what-marketers-say .qcard-text p{font-size:0.85rem}}
+
+@media (min-width:768px) and (max-width:1199px){.shot.wide{width:min(940px, calc(100vw - 50vw + 260px))}}
+/* v16: Draft the fix side by side on desktop (preview left, Composer chat right); stacks below 768px */
+@media (min-width:768px){
+  .shot.wide{width:min(940px, calc(50vw + 220px));padding:24px}
+  .case{overflow:visible}
+  .ui .pg{grid-template-columns:minmax(0,1fr) 300px;min-height:520px}
+  .ui .pg-prev{border-right:1px solid var(--c-line);border-bottom:0}
+  .ui .pg-flow{margin-left:28px;align-self:flex-start}
+  .ui .pg-canvas{padding:34px 20px 28px;align-items:flex-start;min-height:0}
+  .ui .pg-canvas .phone{display:block;position:absolute;top:128px;left:auto;right:14px;width:196px;margin:0}
+  .ui .pg-top{padding:0 14px;gap:10px;font-size:12.5px}
+  .ui .pg-acts .btn.ghost{display:inline-flex}
+}
+@media (min-width:768px) and (max-width:1099px){
+  .ui .pg{grid-template-columns:minmax(0,1fr) 270px}
+  .ui .pg-flow{margin-left:10px}
+  .ui .pg .node.trig,.ui .pg .node.sel{width:184px}
+  .ui .pg-canvas{padding:28px 12px 24px}
+  .ui .pg-canvas .phone{width:168px;right:8px;top:124px}
+  .ui .pg-acts .btn.ghost{display:none}
+}
+
+@media (min-width:768px) and (max-width:899px){
+  .ui .pg{grid-template-columns:minmax(0,1fr) 236px}
+  .ui .pg-canvas .phone{top:236px;right:8px;width:164px}
+  .ui .pg-crumb .muted,.ui .pg-crumb .chip{display:none}
+}
+@media (min-width:900px) and (max-width:1099px){
+  .ui .pg-crumb .muted{display:none}
+}
+
+/* v17: mobile Back to home spacing, identical across case studies */
+@media (max-width:767px){
+  .case{padding-top:32px}
+  .case > .back{margin-top:0;margin-bottom:32px}
+}
+
+/* v17: citation hover uses the same pointer hand as the other hover states */
+.ui .cur-hand.cur-cite{left:60%;top:30%}
+/* v17: on mobile the citation popover sits in the flow under the paragraph instead of covering its wrapped lines */
+@media (max-width:600px){
+
+}
+
+.ui .rec > p:has(> .pop.pop-float){position:relative}
+.ui p > .pop.pop-float{left:25px;top:40.7px}
+/* v17 mobile: citation popover anchors to the bottom of its paragraph so it never covers the wrapped lines */
+@media (max-width:600px){
+  .ui .rec > p:has(> .pop.pop-float){position:relative;padding-bottom:158px}
+  .ui p > .pop.pop-float{top:auto;bottom:10px;left:24px}
+}
+
+/* v19: Draft the fix always stays side-by-side (scaled proportionally on narrow viewports), light Trigger card, and SMS preview directly inside the main flow */
+.shot.wide.pg-frame{padding:24px;overflow:hidden}
+.shot.wide.pg-frame .ui{margin:0}
+.pg-stage{position:relative;width:100%;overflow:hidden}
+.pg-scale{width:892px;transform-origin:top left}
+.pg-scale .ui .pg{grid-template-columns:560px 332px !important;min-height:520px !important}
+.pg-scale .ui .pg-prev{border-right:1px solid var(--c-line) !important;border-bottom:0 !important}
+.pg-scale .ui .pg-canvas{padding:28px 24px 28px !important;align-items:center !important;justify-content:center !important;min-height:474px !important}
+.pg-scale .ui .pg-flow{margin-left:0 !important;align-self:center !important}
+.pg-scale .ui .pg .node.trig{width:258px !important;background:#fff !important;color:var(--c-ink) !important;border:1px solid #e2e4e8 !important;padding:10px 12px !important;box-shadow:0 1px 2px rgba(16,24,40,.05) !important}
+.pg-scale .ui .pg .node.trig .nk{color:#6d56c1 !important;margin-bottom:3px !important}
+.pg-scale .ui .pg .node.trig .nt-sub{font-weight:500;color:var(--c-ink);line-height:1.38}
+.pg-scale .ui .pg .node.sel{width:258px !important;border:1px solid #c9d9f5 !important;box-shadow:0 2px 8px rgba(16,24,40,.06) !important}
+.pg-scale .ui .pg .node.sel .nh{background:#f3f7fe !important;border-bottom:1px solid #e2ecfc !important;padding:9px 12px !important}
+.pg-scale .ui .pg .node.sel .nb{padding:10px 12px 11px !important}
+.pg-scale .ui .pg .sms-prev{background:#f4f5f7;border:1px solid #e6e8ec;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.45;color:var(--c-ink)}
+.pg-scale .ui .pg .sms-prev a{color:#2f63c8;text-decoration:none;white-space:nowrap}
+.pg-scale .ui .pg .node.split{width:190px !important}
+.pg-scale .ui .pg-top{padding:0 14px !important;gap:10px !important;font-size:12.5px !important}
+.pg-scale .ui .pg-crumb .muted,.pg-scale .ui .pg-crumb .chip{display:inline-block !important}
+.pg-scale .ui .pg-acts .btn.ghost{display:inline-flex !important}
+@media (max-width:600px){
+  .shot.wide.pg-frame{padding:12px}
+}
+
+
+/* Press and links: hairline rows, source label, title, external arrow */
+#press-and-links .links{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #ececea}
+#press-and-links .links li{margin:0;border-bottom:1px solid #ececea}
+#press-and-links .links a{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 1rem;gap:4px 16px;align-items:baseline;padding:13px 0;color:var(--ink);text-decoration:none}
+#press-and-links .lk-src{font-size:0.8rem;line-height:1.6;color:var(--mid)}
+#press-and-links .lk-title{font-size:0.9rem;line-height:1.6;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:transparent;transition:text-decoration-color 120ms ease}
+#press-and-links .lk-ext{width:14px;height:14px;align-self:center;color:#767676;transition:color 120ms ease}
+@media (hover:hover) and (pointer:fine){#press-and-links .links a:hover .lk-title{text-decoration-color:var(--light)}#press-and-links .links a:hover .lk-ext{color:var(--ink)}}
+#press-and-links .links a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#press-and-links .lk-title,#press-and-links .lk-ext{transition:none}}
+@media (max-width:600px){#press-and-links .links a{grid-template-columns:minmax(0,1fr) 1rem;gap:2px 12px;padding:12px 0}#press-and-links .lk-src{grid-column:1 / -1}}
+
+/* Platform-native X post quote cards (kept: these quotes ran on X) */
+#what-marketers-say .quotes{display:grid;gap:12px;margin-top:18px}
+.qcard{
+  display:block;text-decoration:none;
+  background:#ffffff;border:1px solid #e7e7e7;border-radius:10px;
+  padding:15px 16px;
+  transition:border-color 150ms ease-out;
+}
+@media (hover:hover) and (pointer:fine){
+  .qcard:hover{border-color:#c8c8c8}
+}
+
+/* X post native card */
+.qcard-x .x-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qcard-x .x-author{display:flex;align-items:center;gap:9px;min-width:0}
+.qcard-x .x-avatar{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:#f1f2f4;color:#222222;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;letter-spacing:0.01em;
+}
+.qcard-x .x-id{min-width:0;line-height:1.25}
+.qcard-x .x-name{display:block;font-size:0.8rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard-x .x-handle{display:block;font-size:0.73rem;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcard-x .x-mark{width:14px;height:14px;color:#111111;flex-shrink:0;opacity:0.85}
+.qcard-x .q-body{font-size:0.84rem;line-height:1.62;color:var(--ink);margin:0 0 10px}
+.qcard-x .q-meta{font-size:0.73rem;line-height:1.45;color:#6b7280}
+
+/* Klaviyo customer story native card */
+.qcard-web .web-domain{
+  display:block;font-family:var(--mono);font-size:0.7rem;letter-spacing:0.01em;
+  color:#6b7280;margin-bottom:9px;
+}
+.qcard-web .q-body{font-size:0.84rem;line-height:1.62;color:var(--ink);margin:0 0 10px}
+.qcard-web .web-by{font-size:0.76rem;line-height:1.45;color:var(--ink)}
+.qcard-web .web-by strong{font-weight:600}
+.qcard-web .web-by span{color:#6b7280}
+.qcard-web .q-meta{font-size:0.73rem;line-height:1.45;color:#6b7280;margin-top:2px}
+
+/* Image and GIF captions, same subtle style as the Attribution design board caption */
+.shot-cap,.cap,.shot>figcaption{margin-top:10px;font-size:0.78rem;line-height:1.5;color:var(--mid)}
+</style>
+</head>
+<body>
+
+<nav class="toc-rail" aria-label="On this page">
+  <p class="back back-rail"><a href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+  <ol class="toc-list">
+    <li><a href="#overview" class="toc-link">Overview</a></li>
+    <li><a href="#opportunity" class="toc-link">The opportunity</a></li>
+    <li><a href="#process" class="toc-link">Process</a></li>
+    <li><a href="#designing-the-experience" class="toc-link">Designing the experience</a></li>
+    <li><a href="#impact" class="toc-link">Impact</a></li>
+    <li><a href="#what-marketers-say" class="toc-link">What marketers say</a></li>
+    <li><a href="#reflections" class="toc-link">Reflections</a></li>
+    <li><a href="#press-and-links" class="toc-link">Press and links</a></li>
+  </ol>
+</nav>
+
+<article class="case">
+
+<p class="back"><a href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+
+<header class="overview" id="overview">
+  <p class="kicker">2025 to 2026 · Flows and campaigns</p>
+  <h1>Omnichannel campaign builder: four channels in one canvas</h1>
+  <p class="lede">As Lead Product Designer in the campaigns space at Klaviyo, I led the cross-channel follow-up message experience and helped set the direction for omnichannel orchestration across email, SMS, push, and WhatsApp. Instead of building a separate campaign for every channel and audience, marketers plan, schedule, and measure multi-day promotions from one canvas.</p>
+</header>
+
+<section id="opportunity">
+  <h2>The opportunity</h2>
+  <p>Retention marketers running product launches, sales, and seasonal events kept hitting the same friction across single-channel tools:</p>
+  <ul>
+    <li><strong>One promotion meant many campaigns.</strong> Running a launch across email, SMS, push, and WhatsApp meant creating separate campaigns for each channel and each segment.</li>
+    <li><strong>Results were split across rows.</strong> Seeing how a multi-day event performed as a whole meant stitching open rates, clicks, and revenue together from separate reports.</li>
+    <li><strong>Over-sending was easy to trigger.</strong> Without shared audience paths or engagement-based follow-ups, people who already opened or purchased still received the next reminder.</li>
+  </ul>
+</section>
+
+<section id="process">
+  <h2>Process</h2>
+  <p>We shaped the canvas from early prototype sessions through beta and GA, keeping multi-day plans readable for teams sending at scale. After GA, I kept improving follow-ups, message filters, and reporting across channels.</p>
+  <ol class="arc">
+    <li>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="when"><span class="stage">Prototype sessions</span><span class="date">Early 2025<br>Roughly 10 customers</span></div>
+      <div class="body">
+        <p>I grounded our orchestration direction across flows and campaigns in roughly 10 customer prototype sessions, testing how marketers think about conditional splits, channel affinity, and exit conditions to prevent over-sending.</p>
+      </div>
+    </li>
+    <li>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="when"><span class="stage">Beta</span><span class="date">Jun 24, 2025<br>Announced at K:LDN</span></div>
+      <div class="body">
+        <p>Klaviyo announced the Omnichannel Campaign Builder in beta at K:LDN, bringing email, SMS/RCS, push, and WhatsApp onto one multi-day canvas.</p>
+      </div>
+    </li>
+    <li>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="when"><span class="stage">GA</span><span class="date">Sep 25, 2025<br>Opened to all Klaviyo customers</span></div>
+      <div class="body">
+        <p>The builder opened to all Klaviyo customers, so any team could plan, schedule, and measure a multi-day promotion across channels from one canvas.</p>
+        <div class="own">
+          <span class="own-k">What I owned</span>
+          <ul>
+            <li>Cross-channel follow-up message experience. Marketers could reach people who did not open on a second channel without hand-building audience filters.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="when"><span class="stage">After GA</span><span class="date">Q1 2026</span></div>
+      <div class="body">
+        <p>Multichannel campaigns grew nearly 50% quarter-over-quarter on Klaviyo’s Q2 2026 earnings call, with brands like Bird &amp; Blend and Thirdlove running multi-day journeys in one place.</p>
+        <div class="own">
+          <span class="own-k">What I owned</span>
+          <ul>
+            <li>Follow-up messages, which increased placed order rate by 30% across 2.3K+ accounts.</li>
+            <li>Scaling message cloning, message filters, and reporting to multiple channels.</li>
+          </ul>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="when"><span class="stage">Now</span><span class="date">2026 to present</span></div>
+      <div class="body">
+        <p>I own omnichannel orchestration and marketing automation design. I’m leading design strategy to modernize the builder UI with scalable patterns, and working on making omnichannel and campaign orchestration AI-first.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="designing-the-experience">
+  <h2>Designing the experience</h2>
+  <p>The core question was whether four channels could live in one plan without becoming harder to read than four separate campaigns. Within that canvas, I led the cross-channel follow-up message experience and scaled message filters to multiple channels. Each workflow below shows how the canvas keeps multi-day orchestration clear.</p>
+
+  <div class="beat">
+    <h3>Every channel on one timeline</h3>
+    <p>Each row is an audience path running across dates. From the plus control on any path, a marketer adds an email, text message, push notification, or WhatsApp send right onto the shared timeline.</p>
+    <div class="shot gifshot"><div class="gifplayer"><img src="assets/omnichannel-add-channel-poster.png" data-gif="assets/omnichannel-add-channel.gif" data-end="assets/omnichannel-add-channel-end.png" data-dur="12600" alt="Klaviyo omnichannel campaign canvas showing the channel picker open on an audience path with Email, Text message, Push notifications, and WhatsApp." width="960" height="540" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div></div>
+  </div>
+
+  <div class="beat">
+    <h3>Follow-ups that skip people who already engaged</h3>
+    <p>I led the cross-channel follow-up message experience, which increased placed order rate by 30% across 2.3K+ accounts. From any message card on the canvas, shown here on the Terraza launch campaign, a marketer adds a follow-up on another channel such as SMS and picks an engagement filter like Not opened. The message filters are set up automatically, so people who already engaged are skipped and marketers don’t have to build those audience filters by hand.</p>
+    <div class="shot gifshot"><div class="gifplayer"><img src="assets/omnichannel-followup-sms-poster.png" data-gif="assets/omnichannel-followup-sms.gif" data-end="assets/omnichannel-followup-sms-end.png" data-dur="5800" alt="Adding a follow-up text message from an email card on the Terraza omnichannel launch canvas, filtered to people who did not open the previous email." width="960" height="478" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div></div>
+    <p class="shot-cap">Adding an SMS follow-up to the Terraza launch email. The message filters are already set to skip people who opened.</p>
+  </div>
+
+  <div class="beat">
+    <h3>Paths, not copies</h3>
+    <p>One campaign holds up to 10 audience paths. Instead of rebuilding a promotion for a second segment, marketers clone a message or an entire path onto the same canvas and tweak what changes. Once a path starts sending, its audience locks so live sends stay predictable.</p>
+    <div class="shot gifshot"><div class="gifplayer"><img src="assets/omnichannel-clone-message-poster.png" data-gif="assets/omnichannel-clone-message.gif" data-end="assets/omnichannel-clone-message-end.png" data-dur="13920" alt="Cloning a product launch email card from the VIP audience path to the 90-day engaged audience path on the same omnichannel canvas." width="960" height="540" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div></div>
+  </div>
+
+  <div class="beat">
+    <h3>Results on the canvas</h3>
+    <p>Toggling performance brings aggregate campaign revenue, click rate, and total recipients to the top bar while stamping per-message conversion, click, and open rates onto each sent card. Teams see which touchpoint drove orders without leaving the timeline.</p>
+    <div class="shot gifshot"><div class="gifplayer"><img src="assets/omnichannel-canvas-results-poster.png" data-gif="assets/omnichannel-canvas-results.gif" data-end="assets/omnichannel-canvas-results-end.png" data-dur="10440" alt="Live omnichannel campaign canvas showing aggregate performance totals at the top and per-message placed order, click, and open rates on each card." width="960" height="540" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div></div>
+  </div>
+
+  <div class="beat">
+    <h3>Rolled-up performance by channel</h3>
+    <p>Stepping into the omnichannel performance view compares email and text message revenue, conversion rates, and engagement over time in one report. Marketers switch conversion metrics and inspect channel contribution without exporting rows into a spreadsheet.</p>
+    <div class="shot gifshot"><div class="gifplayer"><img src="assets/omnichannel-performance-page-poster.png" data-gif="assets/omnichannel-performance-page.gif" data-end="assets/omnichannel-performance-page-end.png" data-dur="11160" alt="Omnichannel campaign performance page comparing Email and Text message revenue alongside a channel engagement bar chart." width="960" height="540" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div></div>
+  </div>
+</section>
+
+<section id="impact">
+  <h2>Impact</h2>
+  <div class="impact-card">
+    <div class="metrics">
+      <div class="mc">
+        <div class="num">30%</div>
+        <p>Lift in revenue and placed order rate from cross-channel follow-up messages, across 2.3K+ accounts</p>
+        <div class="src">Direct scope, follow-up messages I designed</div>
+      </div>
+      <div class="mc">
+        <div class="num">$8M+</div>
+        <p>Attributed revenue and 53K+ orders from follow-up messages</p>
+        <div class="src">Direct scope, follow-up messages I designed</div>
+      </div>
+      <div class="mc">
+        <div class="num">Nearly 50%</div>
+        <p>Quarter-over-quarter increase in multichannel campaigns (Q2 2026)</p>
+        <div class="src">Klaviyo Q2 2026 earnings call, platform figure</div>
+      </div>
+      <div class="mc">
+        <div class="num">48%</div>
+        <p>Increase in messages and decision-point actions on marketing flows (Q2 2026)</p>
+        <div class="src">Klaviyo Q2 2026 earnings call, platform figure</div>
+      </div>
+    </div>
+    <p class="note">Follow-up message metrics reflect the experience I led directly. Q2 2026 multichannel and flow figures are public Klaviyo platform adoption numbers, not personal results.</p>
+  </div>
+</section>
+
+<section id="what-marketers-say">
+  <h2>What marketers say</h2>
+  <div class="quotes">
+    <a class="qcard qcard-x" href="https://x.com/larrykim/status/2067025948537471409" target="_blank" rel="noopener noreferrer">
+      <div class="x-head">
+        <div class="x-author">
+          <span class="x-avatar" aria-hidden="true">LK</span>
+          <span class="x-id">
+            <span class="x-name">Larry Kim</span>
+            <span class="x-handle">@larrykim</span>
+          </span>
+        </div>
+        <svg class="x-mark" viewBox="0 0 24 24" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+      </div>
+      <p class="q-body">Klaviyo just changed the game with Omnichannel Campaigns. It might be the best email marketing feature I’ve seen in years!</p>
+      <div class="q-meta">Jun 16, 2026 · CEO, Customers.ai</div>
+    </a>
+
+    <figure class="qcard qcard-article"><p class="qcard-site">klaviyo.com</p><blockquote cite="https://www.klaviyo.com/uk/customers/case-studies/bird-and-blend" class="qcard-text"><p>“We had all three channels working together seamlessly in a short period of time.”</p></blockquote><figcaption class="qcard-foot"><a class="qcard-link" href="https://www.klaviyo.com/uk/customers/case-studies/bird-and-blend" target="_blank" rel="noopener">Chloe Counter</a><span class="qcard-role">CRM Lead, Bird &amp; Blend Tea Co.</span><span class="qcard-date">Klaviyo customer story, accessed Nov 5, 2026</span></figcaption></figure>
+
+    <a class="qcard qcard-x" href="https://x.com/TheElliotScott/status/1937524196696903868" target="_blank" rel="noopener noreferrer">
+      <div class="x-head">
+        <div class="x-author">
+          <span class="x-avatar" aria-hidden="true">ES</span>
+          <span class="x-id">
+            <span class="x-name">Elliot Scott</span>
+            <span class="x-handle">@TheElliotScott</span>
+          </span>
+        </div>
+        <svg class="x-mark" viewBox="0 0 24 24" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>
+      </div>
+      <p class="q-body">Omnichannel campaign builder - Build once, launch across multiple channels. Email, SMS, WhatsApp and more. All from one flow.</p>
+      <div class="q-meta">Jun 24, 2025 · Founder, ElliotDigital</div>
+    </a>
+  </div>
+</section>
+
+<section id="reflections">
+  <h2>Reflections</h2>
+  <ul>
+    <li><strong>Good defaults prevent over-sending.</strong> Pre-configuring engagement filters on follow-up messages made skipping people who already opened the easiest path, not an extra step.</li>
+    <li><strong>Constraints keep a multi-channel canvas readable.</strong> Locking a path’s audience once sending starts and capping campaigns at 10 paths kept the timeline clear as teams scaled up.</li>
+    <li><strong>Measurement belongs next to the plan.</strong> Showing per-message results on the canvas and rolling them up to the campaign meant marketers did not have to leave the builder to see which channel pulled its weight.</li>
+  </ul>
+</section>
+
+
+<section id="press-and-links">
+  <h2>Press and links</h2>
+  <ul class="links">
+    <li><a href="https://www.klaviyo.com/solutions/omnichannel" target="_blank" rel="noopener noreferrer"><span class="lk-src">Klaviyo</span><span class="lk-title">The all-in-one omnichannel marketing platform</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://www.klaviyo.com/solutions/omnichannel/campaigns" target="_blank" rel="noopener noreferrer"><span class="lk-src">Klaviyo</span><span class="lk-title">Omnichannel Campaigns: How to Plan Personalized Cross-Channel Journeys</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://www.klaviyo.com/blog/omnichannel-campaign-builder" target="_blank" rel="noopener noreferrer"><span class="lk-src">Klaviyo blog</span><span class="lk-title">Introducing Omnichannel Campaign Builder: Orchestrated Customer Journeys</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://www.klaviyo.com/newsroom/klaviyo-rewrites-the-omnichannel-marketing-playbook-for-the-ai-era" target="_blank" rel="noopener noreferrer"><span class="lk-src">Klaviyo newsroom</span><span class="lk-title">Klaviyo Rewrites the Omnichannel Marketing Playbook for the AI Era</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://help.klaviyo.com/hc/en-us/articles/40939669530011" target="_blank" rel="noopener noreferrer"><span class="lk-src">Klaviyo Help Center</span><span class="lk-title">Getting started with omnichannel campaigns</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://help.klaviyo.com/hc/en-us/articles/46770313016987" target="_blank" rel="noopener noreferrer"><span class="lk-src">Klaviyo Help Center</span><span class="lk-title">How to create follow-up messages in omnichannel campaigns</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://www.youtube.com/watch?v=JQm2cPTku0g" target="_blank" rel="noopener noreferrer"><span class="lk-src">Klaviyo Academy</span><span class="lk-title">How to Create Omnichannel Campaigns in Klaviyo: Campaign Builder Tutorial</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://martech.org/klaviyo-turns-ai-and-data-loose-on-the-challenges-of-multichannel-marketing/" target="_blank" rel="noopener noreferrer"><span class="lk-src">MarTech</span><span class="lk-title">Klaviyo turns AI and data loose on the challenges of multichannel marketing</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a href="https://www.cdpinstitute.org/news/klaviyo-adds-features-for-automated-campaigns/" target="_blank" rel="noopener noreferrer"><span class="lk-src">CDP Institute</span><span class="lk-title">Klaviyo Adds Features for Automated Campaigns</span><svg class="lk-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+  </ul>
+</section>
+
+</article>
+
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc-link'));
+  var ids=[];links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(ids.indexOf(id)<0)ids.push(id);});
+  var els=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
+  function pick(){
+    var line=window.innerHeight*0.3,act=els[0];
+    els.forEach(function(e){var t=e.getBoundingClientRect().top;if(t<=line){if(act&&Math.abs(t-act.getBoundingClientRect().top)<4&&'#'+e.id!==location.hash)return;act=e;}});
+    var doc=document.documentElement,max=Math.max(doc.scrollHeight,document.body.scrollHeight)-window.innerHeight;
+    if(max>0&&window.scrollY>=max-4){for(var i=els.length-1;i>=0;i--){if(els[i].getBoundingClientRect().top<window.innerHeight){act=els[i];break;}}}
+    links.forEach(function(a){if(a.getAttribute('href')==='#'+act.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  }
+  window.addEventListener('scroll',pick,{passive:true});window.addEventListener('resize',pick);window.addEventListener('load',pick);window.addEventListener('hashchange',function(){setTimeout(pick,50);});pick();
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var players=[].slice.call(document.querySelectorAll('.gifplayer'));
+  var ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
+  var ICON_REPLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.8v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  players.forEach(function(p){
+    var img=p.querySelector('img'),btn=p.querySelector('.gifbtn'),timer=null,played=false;
+    var gif=img.getAttribute('data-gif'),end=img.getAttribute('data-end'),dur=+img.getAttribute('data-dur');
+    function label(replay){btn.innerHTML=(replay?ICON_REPLAY:ICON_PLAY)+'<span>'+(replay?'Replay':'Play')+'</span>';btn.setAttribute('aria-label',replay?'Replay animation':'Play animation');}
+    function stop(){clearTimeout(timer);img.src=end;p.classList.remove('playing');p.classList.add('ended','paused');label(true);}
+    function play(){clearTimeout(timer);played=true;img.src=gif+'?r='+Date.now();p.classList.add('playing');p.classList.remove('ended','paused');timer=setTimeout(stop,dur+150);}
+    p.playOnce=function(){if(!played&&!reduce)play();};
+    p.stopIfPlaying=function(){if(p.classList.contains('playing'))stop();};
+    btn.addEventListener('click',play);
+    label(false);
+    if(reduce)p.classList.add('paused');
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=0.5)e.target.playOnce();});},{threshold:[0,0.5]});
+    players.forEach(function(p){io.observe(p);});
+  } else { players.forEach(function(p){p.playOnce();}); }
+})();
+</script>
+<script>
+(function(){
+  function scaleDraft(){
+    var stages=document.querySelectorAll(".pg-stage");
+    for(var i=0;i<stages.length;i++){
+      var st=stages[i], sc=st.querySelector(".pg-scale");
+      if(!sc) continue;
+      var w=st.clientWidth, base=892;
+      var ratio=w<base ? w/base : 1;
+      sc.style.transform="scale("+ratio+")";
+      st.style.height=Math.ceil(sc.scrollHeight*ratio+2)+"px";
+    }
+  }
+  scaleDraft();
+  window.addEventListener("resize", scaleDraft);
+  if(window.ResizeObserver){
+    var ro=new ResizeObserver(scaleDraft);
+    document.querySelectorAll(".pg-stage").forEach(function(el){ro.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
