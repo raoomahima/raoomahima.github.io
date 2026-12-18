@@ -379,12 +379,9 @@ strong{font-weight:600}
 }
 /* v14: keep the flow name readable in the narrower preview header */
 @media (min-width:601px){.ui .pg-top{padding:0 10px;gap:6px;font-size:12px}.ui .pg-acts .btn.ghost{display:none}}
-/* v14: Impact beside What marketers say */
-.bottom-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:72px;align-items:start}
-.bottom-pair section{margin-top:0;min-width:0}
+/* Impact and What marketers say: separate full-width sections, stacked */
 #impact .metrics{gap:18px}
 #impact .impact-card{margin-top:18px}
-@media (max-width:899px){.bottom-pair{grid-template-columns:minmax(0,1fr);gap:0}.bottom-pair section+section{margin-top:72px}}
 
 /* v15: GIF playback. Each GIF plays once when it scrolls into view, then rests on its last frame. Subtle replay control. */
 .gifplayer{position:relative}
@@ -503,6 +500,9 @@ strong{font-weight:600}
 #press-and-links .links a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#press-and-links .lk-title,#press-and-links .lk-ext{transition:none}}
 @media (max-width:600px){#press-and-links .links a{grid-template-columns:minmax(0,1fr) 1rem;gap:2px 12px;padding:12px 0}#press-and-links .lk-src{grid-column:1 / -1}}
+
+/* Image and GIF captions, same subtle style as the Attribution design board caption */
+.shot-cap,.cap,.shot>figcaption{margin-top:10px;font-size:0.78rem;line-height:1.5;color:var(--mid)}
 </style>
 </head>
 <body>
@@ -745,7 +745,6 @@ strong{font-weight:600}
   </div>
 </section>
 
-<div class="bottom-pair">
 <section id="impact">
   <h2>Impact</h2>
   <div class="impact-card">
@@ -770,7 +769,6 @@ strong{font-weight:600}
     <figure class="qcard qcard-article"><p class="qcard-site">klaviyo.com</p><blockquote cite="https://www.klaviyo.com/blog/composer-marketing-agent" class="qcard-text"><p>“Recently, I’ve gotten access to more tools like Composer and that’s made my life so much easier”</p></blockquote><figcaption class="qcard-foot"><a class="qcard-link" href="https://www.klaviyo.com/blog/composer-marketing-agent" target="_blank" rel="noopener">Shannon Jörgenfelt</a><span class="qcard-role">Senior email and retention manager, Tatcha</span><span class="qcard-date">Oct 13, 2026</span></figcaption></figure>
   </div>
 </section>
-</div>
 
 <section id="reflections">
   <h2>Reflections</h2>
