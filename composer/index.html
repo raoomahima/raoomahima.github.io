@@ -24,7 +24,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .back a span{text-decoration:none}
 .back a:hover,.back a:focus-visible,.back a:hover span,.back a:focus-visible span{color:var(--ink);background:transparent;text-decoration:none}
 .back-rail{margin:0 0 30px}
-.back-rail a{margin-left:-20px}
+.back-rail a{margin-left:0}
 @media (min-width:1200px){.case > .back{display:none}}
 
 /* Section nav on desktop: quiet list. Current section is ink, the rest mid gray. */
@@ -491,7 +491,22 @@ strong{font-weight:600}
 
 /* Image and GIF captions, same subtle style as the Attribution design board caption */
 .shot .shot-cap,.shot .cap,.shot>figcaption{margin:10px 0 0;font-size:0.78rem;line-height:1.5;color:var(--mid)}
+
+/* Draft a ready fix: keep the mockup frame on the same column width as the other visuals */
+.shot.wide,
+.shot.wide.pg-frame{width:100%;max-width:100%}
+@media (min-width:768px){
+  .shot.wide,
+  .shot.wide.pg-frame{width:100%;max-width:100%}
+}
+@media (min-width:768px) and (max-width:1199px){
+  .shot.wide{width:100%;max-width:100%}
+}
+@media (min-width:1200px){
+  .shot.wide{width:100%;max-width:100%}
+}
 </style>
+<link rel="stylesheet" href="../case-study.css">
 </head>
 <body>
 
@@ -501,7 +516,23 @@ strong{font-weight:600}
     <li><a href="#overview" class="toc-link">Overview</a></li>
     <li><a href="#problem" class="toc-link">The opportunity</a></li>
     <li><a href="#process" class="toc-link">Process</a></li>
-    <li><a href="#designing-the-experience" class="toc-link">Designing the experience</a></li>
+    <li class="toc-group">
+      <div class="toc-group-row">
+        <a href="#designing-the-experience" class="toc-link">Designing the experience</a>
+        <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-design-subs" aria-label="Show Designing the experience sections"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 11 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="toc-sub" id="toc-design-subs" inert>
+        <div class="toc-sub-inner">
+          <ol>
+          <li><a href="#flow-audit-and-fix" class="toc-link toc-sublink">Flow audit and fix</a></li>
+          <li><a href="#cross-sell-campaign" class="toc-link toc-sublink">Cross-sell campaign</a></li>
+          <li><a href="#skills" class="toc-link toc-sublink">Skills</a></li>
+          <li><a href="#routines" class="toc-link toc-sublink">Routines</a></li>
+          <li><a href="#data-questions" class="toc-link toc-sublink">Data questions</a></li>
+          </ol>
+        </div>
+      </div>
+    </li>
     <li><a href="#impact" class="toc-link">Impact</a></li>
     <li><a href="#what-marketers-say" class="toc-link">What marketers say</a></li>
     <li><a href="#reflections" class="toc-link">Reflections</a></li>
@@ -515,35 +546,35 @@ strong{font-weight:600}
 
 <header class="overview" id="overview">
   <h1>Composer: a co-working agent for marketers</h1>
-  <p class="lede">I led design for Composer, Klaviyo’s marketing agent, from alpha to GA, February to October 2026, including its audit, analysis, and artifact generation patterns. We built it as a co-worker for marketers. It speeds up the work they already do, shows its work, and leaves every customer-facing change for them to approve.</p>
+  <p class="lede">I led design for Composer, Klaviyo's marketing agent. Marketers use it to analyze performance, audit flows, and generate campaigns without doing that work across tabs and spreadsheets. I designed the audit, citation, and draft patterns from an early prototype with product, engineering, and data science, and co-authored our eval framework so answers held up in real accounts. In its first month after launch, Composer reached 95K+ marketers, grew to 10K+ daily active accounts, and saw customers use 46% of the campaigns it generated.</p>
 </header>
 
 <section id="problem">
   <h2>The opportunity</h2>
-  <p>In Klaviyo’s own Academy and YouTube videos, the team keeps describing the same problems marketers run into:</p>
+  <p>Running retention marketing in a growing Klaviyo account meant doing the same slow work by hand across too many tabs.</p>
   <ul>
-    <li><strong>No clear starting point.</strong> Marketers log in to “a long list of possibilities and no clear starting point,” and review flows one by one.</li>
-    <li><strong>Weekly manual upkeep.</strong> Each week goes to “pulling numbers, making sure your flows are running, and figuring out what’s underperformed.”</li>
-    <li><strong>Broken flows that slip by.</strong> “In a big account, something can always slip, and a broken flow can be really costly.”</li>
-    <li><strong>Slow checks by hand.</strong> Testing a campaign hunch meant “exporting orders to a spreadsheet, running lookups,” which took too long.</li>
+    <li><strong>No clear next revenue move.</strong> With dozens of live flows and reports open, it was hard to tell which campaign or lifecycle gap would actually move revenue next.</li>
+    <li><strong>Slow manual analysis.</strong> Answering a simple performance question meant pulling numbers from multiple views and exporting orders into a spreadsheet.</li>
+    <li><strong>Hours from idea to ready campaign.</strong> Writing copy, laying out emails, and setting up flows took hours. Generic AI tools did not help much because they lacked Klaviyo context and each brand's voice.</li>
+    <li><strong>Broken flows slipped by.</strong> Checking live flows ate hours every week, and a broken trigger could sit unnoticed and cost real revenue.</li>
   </ul>
-  <p>So the opportunity was to make Composer a co-worker. A marketer asks in plain language, sees the evidence behind the answer, and approves a draft before anything goes live.</p>
+  <p>Klaviyo already had the marketing expertise, each brand's customer data, and its voice. We wanted to put those together so one prompt could return clear analysis, revenue ideas, and campaigns ready to send.</p>
 </section>
 
 <section id="process">
   <h2>Process</h2>
-  <p>I partnered with product, engineering, data science, and Composer platform design from the first prototype to GA.</p>
+  <p>Between February and October 2026, we took Composer from a working prototype to general availability across three customer releases.</p>
   <ol class="arc">
     <li>
       <span class="dot" aria-hidden="true"></span>
       <div class="when"><span class="stage">Alpha</span><span class="date">Mar 2026<br>23 customers</span></div>
       <div class="body">
-        <p>Three of us built a working chat prototype on a real model for 23 alpha customers. From day one, Composer proposed and the marketer approved every change. Testing live answers meant we could rewrite the audit format in an afternoon.</p>
+        <p>We built an MVP of the agentic system from the ground up for 23 alpha customers. Running it in real customer accounts kept us in a daily feedback loop with marketers and customer success managers. That feedback shaped the response formatting, which skills to build, what customers actually needed, and how the model behaved.</p>
         <div class="own">
           <span class="own-k">What I owned</span>
           <ul>
-            <li>Flow audit discovery with marketers. Large flow libraries get messy as owners change, so gaps and overlapping triggers go unnoticed.</li>
-            <li>Audit response format. Paired structural and performance checks with a ranked fix list marketers can scan in one to three minutes.</li>
+            <li><strong>Problem discovery and mental model mapping.</strong> Led discovery sessions with alpha marketers and customer success managers to map how teams actually triage large flow libraries. Surfacing failure modes like overlapping triggers and lifecycle gaps defined the problem space and shaped which agent skills we built first.</li>
+            <li><strong>Audit information architecture and response hierarchy.</strong> Turned raw model output into a repeatable response layout. I front-loaded a ranked fix list and used progressive disclosure for structural and performance checks, so marketers could scan an audit in one to three minutes. That structure gave engineering and data science a clear target for prompting and evals.</li>
           </ul>
         </div>
       </div>
@@ -557,7 +588,7 @@ strong{font-weight:600}
         <div class="own">
           <span class="own-k">What I owned</span>
           <ul>
-            <li>Eval framework product doc, co-authored with engineering.</li>
+            <li><strong>User-centered eval framework.</strong> Co-authored the evaluation framework product doc with engineering, translating marketer mental models into concrete grading criteria for accuracy, clarity, and usefulness. That turned subjective feedback from weekly beta sessions into repeatable Braintrust evals the team could run before shipping changes.</li>
           </ul>
         </div>
       </div>
@@ -570,8 +601,8 @@ strong{font-weight:600}
         <div class="own">
           <span class="own-k">What I owned</span>
           <ul>
-            <li>Shared audit widgets and interaction patterns, built with engineering and the design system team and later adopted by other sub-agents.</li>
-            <li>Composer tone and style guide, co-owned with the Composer design team.</li>
+            <li><strong>Reusable audit components and interaction patterns.</strong> Partnered with engineering and the design system team to turn our audit widgets, inline citations, and draft-and-apply flows into shared components. Building them as system primitives rather than one-off screens let other sub-agents adopt the same patterns at GA.</li>
+            <li><strong>Voice, tone, and response style guide.</strong> Co-owned the Composer tone and style guide with the Composer design team, setting clear standards for microcopy, uncertainty framing, and scannability so responses stayed consistent as more sub-agents and skills launched.</li>
           </ul>
         </div>
       </div>
@@ -584,8 +615,8 @@ strong{font-weight:600}
   <p>I designed Composer’s audit, citation, and draft-review patterns as shared components, and other sub-agents adopted them across the product.</p>
 
   <div class="usecase">
-    <h3>Audit live flows and draft the fix</h3>
-    <p>A marketer asks Composer to audit every live flow. Composer inspects both structural data (how each flow and node is built) and performance data across the account, backs its findings with citations, and drafts a fix to review before anything changes.</p>
+    <h3 id="flow-audit-and-fix">Audit live flows and draft the fix</h3>
+    <p>A marketer asks Composer to audit every live flow. Composer inspects both structural data (how each flow and node is built) and performance data across the account, backs its findings with citations, and drafts a ready fix.</p>
 
   <div class="beat">
     <h4>Show the work and back claims with data</h4>
@@ -642,8 +673,8 @@ strong{font-weight:600}
   </div>
 
   <div class="beat">
-    <h4>Draft the fix</h4>
-    <p>Suggestions, never silent changes. A one-click action turns a recommendation into a draft shown beside the Composer chat. Composer never sends or publishes without sign-off, and the marketer picks which fixes to apply.</p>
+    <h4>Draft a ready fix you can apply</h4>
+    <p>A one-click action turns a recommendation into an editable draft right beside the chat, so the marketer can review the exact change and apply it when ready.</p>
         <div class="shot wide pg-frame"><div class="pg-stage"><div class="pg-scale"><div class="ui" role="img" aria-label="Full Composer page for the SMS welcome flow proposal. On the left, the flow preview shows the trigger, the Welcome SMS (coupon) text message with quiet hours, a split, and the SMS preview on a phone. On the right, the Composer chat at full width shows the request Enable quiet hours on the welcome SMS and Composer’s reply that quiet hours are enabled in the prepared preview but still off on the live welcome SMS. The SMS preview sits directly inside the Welcome SMS (coupon) card in the main flow.">
       <div class="pg">
         <div class="pg-prev">
@@ -695,7 +726,7 @@ strong{font-weight:600}
   </div>
 
   <div class="usecase">
-    <h3>Turn a hunch into a cross-sell campaign</h3>
+    <h3 id="cross-sell-campaign">Turn a hunch into a cross-sell campaign</h3>
     <p>Testing whether summer buyers will convert on cold-weather gear used to mean exporting orders to a spreadsheet. Composer pulls the pairings from order history, checks the purchase window before building, and saves a segment and campaign draft for review.</p>
 
   <div class="beat">
@@ -704,7 +735,7 @@ strong{font-weight:600}
   </div>
 
   <div class="usecase">
-    <h3>Turn repeatable workflows into Skills</h3>
+    <h3 id="skills">Turn repeatable workflows into Skills</h3>
     <p>Instead of re-explaining a weekly performance review or launch checklist every time, a marketer turns the process into a Skill once. Composer reuses it across teams, brands, and markets.</p>
 
   <div class="beat">
@@ -713,7 +744,7 @@ strong{font-weight:600}
   </div>
 
   <div class="usecase">
-    <h3>Put recurring checks on autopilot with Routines</h3>
+    <h3 id="routines">Put recurring checks on autopilot with Routines</h3>
     <p>A marketer tells Composer what to check, when, and which tools it can use. The Daily flow health check runs every morning, and a weekday recap lands in the marketing Slack channel flagging anything that underperforms.</p>
 
   <div class="beat">
@@ -723,8 +754,8 @@ strong{font-weight:600}
   </div>
 
   <div class="usecase">
-    <h3>Ask data questions and verify the results</h3>
-    <p>Marketers can ask plain-language questions like where the biggest drop-off happens between first and second purchase. Composer answers from live account data with cited evidence they can trust and share.</p>
+    <h3 id="data-questions">Ask data questions and verify the results</h3>
+    <p>Marketers can ask plain-language questions like where the biggest drop-off happens between first and second purchase. Composer answers from live account data with cited numbers they can verify and share.</p>
 
   <div class="beat">
     <div class="shot gifshot"><div class="gifplayer"><img src="assets/composer-data-questions-poster.png" data-gif="assets/composer-data-questions.gif" data-end="assets/composer-data-questions-end.png" data-dur="20560" alt="A marketer asks Composer a data question about average days to second order by first product purchased, and Composer answers with a table and notes on how to interpret it." width="960" height="540" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div></div>
@@ -760,8 +791,8 @@ strong{font-weight:600}
   <h2>Reflections</h2>
   <ul>
     <li><strong>Evidence builds trust.</strong> Citing account data for every claim, and labeling causes as hypotheses, made marketers willing to act.</li>
-    <li><strong>Prototype before the platform exists.</strong> A chat shell let us test the audit format early, with a tiger team of three.</li>
-    <li><strong>Evals showed us what worked.</strong> Live testing told us what customers said. Evals showed us whether the answers were right and whether they met what users needed.</li>
+    <li><strong>Prototype before the platform exists.</strong> A working chat prototype let us test the audit format with real accounts before the platform was ready.</li>
+    <li><strong>Evals and live testing answered different questions.</strong> Live sessions showed how marketers reacted in the moment, while evals showed whether answers held up reliably across real accounts.</li>
   </ul>
 </section>
 
@@ -783,74 +814,7 @@ strong{font-weight:600}
 
 </article>
 
-<script>
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.toc-link'));
-  var ids=[];links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(ids.indexOf(id)<0)ids.push(id);});
-  var els=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
-  var lock=false, lockTimer=null;
-  function setCurrent(id){
-    links.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
-  }
-  function pick(){
-    if(lock||!els.length)return;
-    var line=88, act=els[0];
-    els.forEach(function(e){if(e.getBoundingClientRect().top<=line)act=e;});
-    var doc=document.documentElement, max=Math.max(doc.scrollHeight,document.body.scrollHeight)-window.innerHeight;
-    if(max<=0||window.scrollY>=max-2)act=els[els.length-1];
-    setCurrent(act.id);
-  }
-  function release(){
-    if(!lock)return;
-    lock=false;
-    clearTimeout(lockTimer);
-    window.removeEventListener('scrollend', release);
-    pick();
-  }
-  links.forEach(function(a){
-    a.addEventListener('click', function(){
-      var id=a.getAttribute('href').slice(1);
-      if(!document.getElementById(id))return;
-      setCurrent(id);
-      lock=true;
-      clearTimeout(lockTimer);
-      window.removeEventListener('scrollend', release);
-      window.addEventListener('scrollend', release);
-      lockTimer=setTimeout(release, 1600);
-    });
-  });
-  window.addEventListener('scroll',pick,{passive:true});
-  window.addEventListener('resize',pick);
-  window.addEventListener('load',pick);
-  window.addEventListener('hashchange',function(){if(!lock)setTimeout(pick,50);});
-  pick();
-})();
-</script>
-
-<script>
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var players=[].slice.call(document.querySelectorAll('.gifplayer'));
-  var ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
-  var ICON_REPLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.8v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  players.forEach(function(p){
-    var img=p.querySelector('img'),btn=p.querySelector('.gifbtn'),timer=null,played=false;
-    var gif=img.getAttribute('data-gif'),end=img.getAttribute('data-end'),dur=+img.getAttribute('data-dur');
-    function label(replay){btn.innerHTML=(replay?ICON_REPLAY:ICON_PLAY)+'<span>'+(replay?'Replay':'Play')+'</span>';btn.setAttribute('aria-label',replay?'Replay animation':'Play animation');}
-    function stop(){clearTimeout(timer);img.src=end;p.classList.remove('playing');p.classList.add('ended','paused');label(true);}
-    function play(){clearTimeout(timer);played=true;img.src=gif+'?r='+Date.now();p.classList.add('playing');p.classList.remove('ended','paused');timer=setTimeout(stop,dur+150);}
-    p.playOnce=function(){if(!played&&!reduce)play();};
-    p.stopIfPlaying=function(){if(p.classList.contains('playing'))stop();};
-    btn.addEventListener('click',play);
-    label(false);
-    if(reduce)p.classList.add('paused');
-  });
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=0.5)e.target.playOnce();});},{threshold:[0,0.5]});
-    players.forEach(function(p){io.observe(p);});
-  } else { players.forEach(function(p){p.playOnce();}); }
-})();
-</script>
+<script src="../case-study.js"></script>
 <script>
 (function(){
   function scaleDraft(){

@@ -25,7 +25,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .back a span{text-decoration:none}
 .back a:hover,.back a:focus-visible,.back a:hover span,.back a:focus-visible span{color:var(--ink);background:transparent;text-decoration:none}
 .back-rail{margin:0 0 30px}
-.back-rail a{margin-left:-20px}
+.back-rail a{margin-left:0}
 @media (min-width:1200px){.case > .back{display:none}}
 
 /* Section nav on desktop: quiet list. Current section is ink, the rest mid gray. */
@@ -339,6 +339,7 @@ strong{font-weight:600}
 @media (prefers-reduced-motion:reduce){#press-and-links .lk-title,#press-and-links .lk-ext{transition:none}}
 @media (max-width:600px){#press-and-links .links a{grid-template-columns:minmax(0,1fr) 1rem;gap:2px 12px;padding:12px 0}#press-and-links .lk-src{grid-column:1 / -1}}
 </style>
+<link rel="stylesheet" href="../case-study.css">
 </head>
 <body>
 
@@ -348,7 +349,22 @@ strong{font-weight:600}
     <li><a href="#overview" class="toc-link">Overview</a></li>
     <li><a href="#problem" class="toc-link">The opportunity</a></li>
     <li><a href="#process" class="toc-link">Process</a></li>
-    <li><a href="#designing-the-experience" class="toc-link">Designing the experience</a></li>
+    <li class="toc-group">
+      <div class="toc-group-row">
+        <a href="#designing-the-experience" class="toc-link">Designing the experience</a>
+        <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="toc-design-subs" aria-label="Show Designing the experience sections"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 11 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="toc-sub" id="toc-design-subs" inert>
+        <div class="toc-sub-inner">
+          <ol>
+          <li><a href="#model-preview" class="toc-link toc-sublink">Model preview</a></li>
+          <li><a href="#side-by-side-compare" class="toc-link toc-sublink">Side-by-side compare</a></li>
+          <li><a href="#channel-windows" class="toc-link toc-sublink">Channel windows</a></li>
+          <li><a href="#noise-filtering" class="toc-link toc-sublink">Noise filtering</a></li>
+          </ol>
+        </div>
+      </div>
+    </li>
     <li><a href="#impact" class="toc-link">Impact</a></li>
     <li><a href="#what-marketers-say" class="toc-link">What marketers say</a></li>
     <li><a href="#reflections" class="toc-link">Reflections</a></li>
@@ -361,7 +377,6 @@ strong{font-weight:600}
 <p class="back"><a href="/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
 
 <header class="overview" id="overview">
-  <p class="kicker">Analytics and reporting</p>
   <h1>Multi-touch attribution reporting</h1>
   <p class="lede">I designed the reporting experience for Multi-Touch Attribution at Klaviyo, covering the model comparison view, per-channel attribution windows, and tracking controls. While data science and engineering built the attribution modeling, I focused on how marketers inspect a new model side by side before changing how revenue is reported across their account.</p>
 </header>
@@ -436,25 +451,25 @@ strong{font-weight:600}
   <p>The reporting experience centers on four decisions that help marketers test a new attribution model with confidence before changing live numbers.</p>
 
   <div class="beat">
-    <h3>Preview before you switch</h3>
+    <h3 id="model-preview">Preview before you switch</h3>
     <p>Instead of asking a marketer to commit to a new model blind, Compare attribution models places current settings and preview settings side by side. Changing a model or lookback window in the right-hand panel recalculates attributed and unattributed revenue bars immediately, so the team can see the exact shift before clicking Save.</p>
     <div class="shot gifshot"><div class="gifplayer"><img src="assets/attribution-compare-walkthrough-poster.png" data-gif="assets/attribution-compare-walkthrough.gif" data-end="assets/attribution-compare-walkthrough-end.png" data-dur="13600" alt="Compare attribution models modal in Klaviyo showing Current settings and Exploratory settings side by side with attributed revenue bars and the Preview controls panel on the right." width="960" height="366" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div><p class="shot-cap">Compare attribution models with current settings on the left and the preview on the right. Changing the model or window in the panel updates the preview bars.</p></div>
   </div>
 
   <div class="beat">
-    <h3>Side by side, down to top campaigns</h3>
+    <h3 id="side-by-side-compare">Side by side, down to top campaigns</h3>
     <p>Account-level totals rarely answer what a marketer needs to explain to leadership. Below the channel bars, Comparison highlights breaks down how top-performing campaigns and flows move under the preview model, alongside Klaviyo and non-Klaviyo revenue shares.</p>
     <div class="shot gifshot"><div class="gifplayer"><img src="assets/attribution-compare-models-poster.png" data-gif="assets/attribution-compare-models.gif" data-end="assets/attribution-compare-models-end.png" data-dur="5430" alt="Compare attribution models view showing Klaviyo, Non-Klaviyo, and Unattributed revenue bars with Comparison highlights for top-performing campaigns below and model selection on the right." width="960" height="446" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div><p class="shot-cap">Comparison highlights breaks down how each top campaign changes between the current model and the preview model.</p></div>
   </div>
 
   <div class="beat">
-    <h3>Per-channel windows with clear guardrails</h3>
+    <h3 id="channel-windows">Per-channel windows with clear guardrails</h3>
     <p>Email, text message, push, WhatsApp, and non-Klaviyo platforms do not convert on the same timeline. Grouping attribution windows by channel lets marketers tune each touchpoint independently, while plain-language notices call out that updates apply historically across all reports and take up to 36 hours to finish.</p>
     <div class="shot gifshot"><div class="gifplayer"><img src="assets/attribution-all-channels-settings-poster.png" data-gif="assets/attribution-all-channels-settings.gif" data-end="assets/attribution-all-channels-settings-end.png" data-dur="5320" alt="Klaviyo Attribution settings page showing the attribution model selector and expandable per-channel attribution windows for email, text message, push, and non-Klaviyo platforms." width="960" height="712" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div><p class="shot-cap">Attribution windows grouped by channel, so email, text message, push, and non-Klaviyo platforms can each have their own time frame.</p></div>
   </div>
 
   <div class="beat">
-    <h3>Filtering out noisy clicks and opens</h3>
+    <h3 id="noise-filtering">Filtering out noisy clicks and opens</h3>
     <p>Transparent attribution falls apart if automated clicks inflate performance. Right below attribution windows, Tracking and reporting data gives marketers direct toggles to exclude email security bots, SMS preview bots, transactional messages, and Apple Mail Privacy Protection opens, with links to help docs explaining how Klaviyo’s numbers differ from tools like GA4.</p>
     <div class="shot gifshot"><div class="gifplayer"><img src="assets/attribution-bot-filters-poster.png" data-gif="assets/attribution-bot-filters.gif" data-end="assets/attribution-bot-filters-end.png" data-dur="7100" alt="Tracking and reporting data section in Klaviyo Attribution settings with checkboxes to exclude bot interactions from email and SMS clicks and Apple Mail Privacy Protection opens." width="960" height="810" loading="lazy" decoding="async"><button type="button" class="gifbtn" aria-label="Play animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg><span>Play</span></button></div><p class="shot-cap">Tracking and reporting data, where marketers can exclude bot clicks, transactional messages, and Apple Mail Privacy Protection opens.</p></div>
   </div>
@@ -531,72 +546,6 @@ strong{font-weight:600}
 
 </article>
 
-<script>
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.toc-link'));
-  var ids=[];links.forEach(function(a){var id=a.getAttribute('href').slice(1);if(ids.indexOf(id)<0)ids.push(id);});
-  var els=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
-  var lock=false, lockTimer=null;
-  function setCurrent(id){
-    links.forEach(function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
-  }
-  function pick(){
-    if(lock||!els.length)return;
-    var line=88, act=els[0];
-    els.forEach(function(e){if(e.getBoundingClientRect().top<=line)act=e;});
-    var doc=document.documentElement, max=Math.max(doc.scrollHeight,document.body.scrollHeight)-window.innerHeight;
-    if(max<=0||window.scrollY>=max-2)act=els[els.length-1];
-    setCurrent(act.id);
-  }
-  function release(){
-    if(!lock)return;
-    lock=false;
-    clearTimeout(lockTimer);
-    window.removeEventListener('scrollend', release);
-    pick();
-  }
-  links.forEach(function(a){
-    a.addEventListener('click', function(){
-      var id=a.getAttribute('href').slice(1);
-      if(!document.getElementById(id))return;
-      setCurrent(id);
-      lock=true;
-      clearTimeout(lockTimer);
-      window.removeEventListener('scrollend', release);
-      window.addEventListener('scrollend', release);
-      lockTimer=setTimeout(release, 1600);
-    });
-  });
-  window.addEventListener('scroll',pick,{passive:true});
-  window.addEventListener('resize',pick);
-  window.addEventListener('load',pick);
-  window.addEventListener('hashchange',function(){if(!lock)setTimeout(pick,50);});
-  pick();
-})();
-</script>
-<script>
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var players=[].slice.call(document.querySelectorAll('.gifplayer'));
-  var ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
-  var ICON_REPLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.8v3h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  players.forEach(function(p){
-    var img=p.querySelector('img'),btn=p.querySelector('.gifbtn'),timer=null,played=false;
-    var gif=img.getAttribute('data-gif'),end=img.getAttribute('data-end'),dur=+img.getAttribute('data-dur');
-    function label(replay){btn.innerHTML=(replay?ICON_REPLAY:ICON_PLAY)+'<span>'+(replay?'Replay':'Play')+'</span>';btn.setAttribute('aria-label',replay?'Replay animation':'Play animation');}
-    function stop(){clearTimeout(timer);img.src=end;p.classList.remove('playing');p.classList.add('ended','paused');label(true);}
-    function play(){clearTimeout(timer);played=true;img.src=gif+'?r='+Date.now();p.classList.add('playing');p.classList.remove('ended','paused');timer=setTimeout(stop,dur+150);}
-    p.playOnce=function(){if(!played&&!reduce)play();};
-    p.stopIfPlaying=function(){if(p.classList.contains('playing'))stop();};
-    btn.addEventListener('click',play);
-    label(false);
-    if(reduce)p.classList.add('paused');
-  });
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=0.5)e.target.playOnce();});},{threshold:[0,0.5]});
-    players.forEach(function(p){io.observe(p);});
-  } else { players.forEach(function(p){p.playOnce();}); }
-})();
-</script>
+<script src="../case-study.js"></script>
 </body>
 </html>
