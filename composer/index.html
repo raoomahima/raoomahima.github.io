@@ -551,103 +551,120 @@ strong{font-weight:600}
 </header>
 
 <div class="proto-frame" data-prototype="composer">
-  <div class="proto-hint"><span>Interactive prototype</span><span>Click a prompt to switch the conversation</span></div>
-  <div class="proto proto-composer">
-    <div class="p-bar">
-      <div class="p-acct"><span class="p-mark" aria-hidden="true">T</span><strong>Terraza</strong><span>Composer</span></div>
-      <span class="p-live">Live account</span>
-    </div>
-    <div class="p-body">
-      <span class="p-k">Try a prompt</span>
-      <div class="p-chips" role="tablist" aria-label="Composer prompts">
-        <button type="button" class="p-chip" data-prompt="audit" aria-pressed="true">Audit abandoned cart flow</button>
-        <button type="button" class="p-chip" data-prompt="revenue" aria-pressed="false">Compare Q3 email vs SMS revenue</button>
-        <button type="button" class="p-chip" data-prompt="winback" aria-pressed="false">Draft win-back campaign</button>
+  <div class="proto-hint">Interactive prototype</div>
+  <div class="k-shell">
+    <aside class="k-nav" aria-label="Klaviyo">
+      <div class="k-logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 3.5h12v2.2L8 13 2 5.7V3.5Z" fill="currentColor"/></svg><span>Klaviyo</span></div>
+      <nav class="k-nav-list">
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7.2 8 3l5 4.2V13H9.5V9.5h-3V13H3V7.2Z"/></svg>Home</button>
+        <button type="button" class="k-nav-item" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9v7h-9zM6 8h4"/></svg>Composer</button>
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10v7H3zM5.5 7h5M5.5 9.5h3.5"/></svg>Campaigns</button>
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v3H4zM4 9.5h8v3H4zM8 6.5v3"/></svg>Flows</button>
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4h9v8h-9zM6 7h4"/></svg>Forms</button>
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="6.5" r="2"/><path d="M3.5 12c.4-1.8 1.6-2.7 2.5-2.7S8.1 10.2 8.5 12M10 7.2a1.7 1.7 0 1 0 0-3.2M10.4 12c.3-1.3 1.1-2 2.1-2"/></svg>Audience</button>
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v9H4zM6 6h4M6 8.5h4M6 11h2.5"/></svg>Content</button>
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5V8M7 12.5V5M10.5 12.5V7M14 12.5V3.5"/></svg>Analytics</button>
+        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 2.8v1.4M8 11.8v1.4M2.8 8h1.4M11.8 8h1.4M4.2 4.2l1 1M10.8 10.8l1 1M11.8 4.2l-1 1M5.2 10.8l-1 1"/></svg>Settings</button>
+      </nav>
+      <div class="k-account"><span class="k-avatar" aria-hidden="true">T</span><strong>Terraza</strong></div>
+    </aside>
+    <div class="k-stage">
+      <div class="k-mobile"><span class="k-avatar" aria-hidden="true">T</span><strong>Terraza</strong><span>Composer</span></div>
+      <div class="k-top">
+        <div class="k-crumb"><strong data-crumb>Audit abandoned cart flow</strong><span>Composer</span></div>
+        <div class="k-actions">
+          <button type="button" class="k-btn secondary">New chat</button>
+        </div>
       </div>
-      <div class="p-thread" data-thread>
-        <div data-pane="audit">
-          <div class="p-user"><span class="p-bubble">Audit abandoned cart flow</span></div>
-          <div class="p-reply">
-            <p>Terraza's Abandoned Cart flow is live, but three checks need attention. Ranked by likely revenue impact:</p>
-            <ol class="p-fix">
-              <li>Email 1 still waits 1 hour. Moving the delay to 4 hours should recover more carts without colliding with checkout. <button type="button" class="p-cite" data-cite="flow" aria-expanded="false">[Flow performance · 30d]</button></li>
-              <li>1,240 profiles entered Abandoned Cart and Browse Abandonment in the same 48 hours. Add a flow filter so the two automations stop competing. <button type="button" class="p-cite" data-cite="overlap" aria-expanded="false">[Trigger overlap]</button></li>
-              <li>The product block still has no fallback, so a delayed catalog sync can send an empty cart reminder.</li>
-            </ol>
-            <div class="p-pop" data-pop="flow" hidden></div>
-            <div class="p-pop" data-pop="overlap" hidden></div>
-            <div class="p-actions">
-              <button type="button" class="p-btn" data-draft-open aria-expanded="false">Draft fix</button>
-            </div>
-            <div class="p-split" data-draft hidden>
-              <div class="p-pane">
-                <span class="p-label">Live flow</span>
-                <p>Abandoned Cart · Email 1 delay: <strong data-live-delay>1 hour</strong></p>
-                <p data-live-copy data-default="Your Terraza cart is waiting. Complete checkout to keep the pieces you picked.">Your Terraza cart is waiting. Complete checkout to keep the pieces you picked.</p>
+      <div class="k-composer">
+        <div class="k-body" style="padding-bottom:0">
+          <div class="k-chips" role="tablist" aria-label="Composer prompts">
+            <button type="button" class="k-chip" data-prompt="audit" aria-pressed="true">Audit abandoned cart flow</button>
+            <button type="button" class="k-chip" data-prompt="revenue" aria-pressed="false">Compare Q3 email vs SMS revenue</button>
+            <button type="button" class="k-chip" data-prompt="winback" aria-pressed="false">Draft win-back campaign</button>
+          </div>
+        </div>
+        <div class="k-thread" data-thread>
+          <div data-pane="audit">
+            <div class="k-user"><span class="k-bubble">Audit abandoned cart flow</span></div>
+            <div class="k-reply">
+              <p>Terraza’s Abandoned Cart flow is live, but three checks need attention. Ranked by likely revenue impact:</p>
+              <ol class="k-fix">
+                <li>Email 1 still waits 1 hour. Moving the delay to 4 hours should recover more carts without colliding with checkout. <button type="button" class="k-cite" data-cite="flow" aria-expanded="false">Flow performance · 30d</button></li>
+                <li>1,240 profiles entered Abandoned Cart and Browse Abandonment in the same 48 hours. Add a flow filter so the two automations stop competing. <button type="button" class="k-cite" data-cite="overlap" aria-expanded="false">Trigger overlap</button></li>
+                <li>The product block still has no fallback, so a delayed catalog sync can send an empty cart reminder.</li>
+              </ol>
+              <div class="k-pop" data-pop="flow" hidden></div>
+              <div class="k-pop" data-pop="overlap" hidden></div>
+              <button type="button" class="k-btn" data-draft-open aria-expanded="false">Draft fix</button>
+              <div class="k-split" data-draft hidden inert>
+                <div class="k-pane">
+                  <span class="k-label">Live flow</span>
+                  <p>Abandoned Cart · Email 1 delay: <strong data-live-delay>1 hour</strong></p>
+                  <p data-live-copy data-default="Your Terraza cart is waiting. Complete checkout to keep the pieces you picked.">Your Terraza cart is waiting. Complete checkout to keep the pieces you picked.</p>
+                </div>
+                <div class="k-pane" data-draft-editor hidden>
+                  <span class="k-label">Proposed draft</span>
+                  <label class="k-label" for="composer-delay">Email 1 delay</label>
+                  <input class="k-field" id="composer-delay" data-delay value="4 hours">
+                  <label class="k-label" for="composer-copy" style="margin-top:8px">Email copy</label>
+                  <textarea class="k-field" id="composer-copy" data-copy rows="3">Your Terraza cart is still reserved. Finish checkout in the next few hours and we will hold the pieces you picked.</textarea>
+                  <div class="k-actions" style="margin-top:10px">
+                    <button type="button" class="k-btn" data-apply>Apply to draft</button>
+                    <button type="button" class="k-btn secondary" data-undo hidden>Undo</button>
+                    <span class="k-applied" data-applied hidden>Applied to draft</span>
+                  </div>
+                </div>
               </div>
-              <div class="p-pane" data-draft-editor hidden>
-                <span class="p-label">Proposed draft</span>
-                <label class="p-label" for="composer-delay">Email 1 delay</label>
-                <input class="p-field" id="composer-delay" data-delay value="4 hours">
-                <label class="p-label" for="composer-copy" style="margin-top:8px">Email copy</label>
-                <textarea class="p-field" id="composer-copy" data-copy rows="3">Your Terraza cart is still reserved. Finish checkout in the next few hours and we will hold the pieces you picked.</textarea>
-                <div class="p-actions">
-                  <button type="button" class="p-btn" data-apply>Apply to draft</button>
-                  <button type="button" class="p-btn ghost" data-undo hidden>Undo</button>
-                  <span class="p-applied" data-applied hidden>Applied to draft</span>
+            </div>
+          </div>
+          <div data-pane="revenue" hidden inert>
+            <div class="k-user"><span class="k-bubble">Compare Q3 email vs SMS revenue</span></div>
+            <div class="k-reply">
+              <p>In Q3, Terraza email drove more total revenue, while SMS converted a smaller audience at a higher click rate. <button type="button" class="k-cite" data-cite="orders" aria-expanded="false">Placed Order · Q3</button> <button type="button" class="k-cite" data-cite="sms" aria-expanded="false">SMS attribution</button></p>
+              <table class="k-table">
+                <thead><tr><th>Channel</th><th>Revenue</th><th>Orders</th><th>Click rate</th></tr></thead>
+                <tbody>
+                  <tr><td>Email</td><td>$186,420</td><td>2,148</td><td>2.6%</td></tr>
+                  <tr><td>SMS</td><td>$64,280</td><td>812</td><td>8.1%</td></tr>
+                </tbody>
+              </table>
+              <div class="k-pop" data-pop="orders" hidden></div>
+              <div class="k-pop" data-pop="sms" hidden></div>
+              <p style="margin-top:10px"><strong>Recommended next action.</strong> Send an SMS follow-up to Spring linen drop non-openers. SMS already accounts for 25.6% of Q3 placed-order revenue.</p>
+            </div>
+          </div>
+          <div data-pane="winback" hidden inert>
+            <div class="k-user"><span class="k-bubble">Draft win-back campaign</span></div>
+            <div class="k-reply">
+              <p>Ready to review: a Terraza win-back email for <strong>Lapsed 60d+ VIPs</strong> (1,842 profiles, $214 average order).</p>
+              <div class="k-mail">
+                <h4 data-subject-live>Your Terraza picks are still here</h4>
+                <p data-body-live>It has been a while. The linen layers and oak table you saved are still in stock. Take 10% off with TERRAZA10 before Sunday.</p>
+              </div>
+              <div class="k-actions" style="margin-top:10px">
+                <button type="button" class="k-btn secondary" data-winback-toggle aria-expanded="false">Open editable draft</button>
+              </div>
+              <div class="k-split is-open" data-winback-editor hidden inert>
+                <div class="k-pane">
+                  <span class="k-label">Tone</span>
+                  <div class="k-pills">
+                    <button type="button" class="k-pill" data-tone="Direct" aria-pressed="true">Direct</button>
+                    <button type="button" class="k-pill" data-tone="Warm" aria-pressed="false">Warm</button>
+                  </div>
+                  <label class="k-label" for="composer-subject" style="margin-top:10px">Subject line</label>
+                  <input class="k-field" id="composer-subject" data-subject value="Your Terraza picks are still here">
+                  <div class="k-actions" style="margin-top:10px">
+                    <button type="button" class="k-btn" data-winback-apply>Apply to draft</button>
+                    <button type="button" class="k-btn secondary" data-winback-undo hidden>Undo</button>
+                    <span class="k-applied" data-winback-applied hidden>Applied to draft</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div data-pane="revenue" hidden>
-          <div class="p-user"><span class="p-bubble">Compare Q3 email vs SMS revenue</span></div>
-          <div class="p-reply">
-            <p>In Q3, Terraza email drove more total revenue, while SMS converted a smaller audience at a higher click rate. <button type="button" class="p-cite" data-cite="orders" aria-expanded="false">[Placed Order · Q3]</button> <button type="button" class="p-cite" data-cite="sms" aria-expanded="false">[SMS Attribution]</button></p>
-            <table class="p-table">
-              <thead><tr><th>Channel</th><th>Revenue</th><th>Orders</th><th>Click rate</th></tr></thead>
-              <tbody>
-                <tr><td>Email</td><td>$186,420</td><td>2,148</td><td>2.6%</td></tr>
-                <tr><td>SMS</td><td>$64,280</td><td>812</td><td>8.1%</td></tr>
-              </tbody>
-            </table>
-            <div class="p-pop" data-pop="orders" hidden></div>
-            <div class="p-pop" data-pop="sms" hidden></div>
-            <div class="p-next">
-              <strong>Recommended next action</strong>
-              Send an SMS follow-up to Fall Collection Launch non-openers. SMS already accounts for 25.6% of Q3 placed-order revenue, and the click rate is more than 3 times email.
-            </div>
-          </div>
-        </div>
-        <div data-pane="winback" hidden>
-          <div class="p-user"><span class="p-bubble">Draft win-back campaign</span></div>
-          <div class="p-reply">
-            <p>Ready to review: a Terraza win-back email for <strong>Lapsed 60d+ VIPs</strong> (1,842 profiles, $214 average order).</p>
-            <div class="p-mail">
-              <h4 data-subject-live>Your Terraza picks are still here</h4>
-              <p data-body-live>It has been a while. The linen layers and oak table you saved are still in stock. Take 10% off with TERRAZA10 before Sunday.</p>
-            </div>
-            <div class="p-actions">
-              <button type="button" class="p-btn ghost" data-winback-toggle aria-expanded="false">Open editable draft</button>
-            </div>
-            <div class="p-split is-open" data-winback-editor hidden>
-              <div class="p-pane">
-                <span class="p-label">Tone</span>
-                <div class="p-pills">
-                  <button type="button" class="p-pill" data-tone="Direct" aria-pressed="true">Direct</button>
-                  <button type="button" class="p-pill" data-tone="Warm" aria-pressed="false">Warm</button>
-                </div>
-                <label class="p-label" for="composer-subject" style="margin-top:10px">Subject line</label>
-                <input class="p-field" id="composer-subject" data-subject value="Your Terraza picks are still here">
-                <div class="p-actions">
-                  <button type="button" class="p-btn" data-winback-apply>Apply to draft</button>
-                  <button type="button" class="p-btn ghost" data-winback-undo hidden>Undo</button>
-                  <span class="p-applied" data-winback-applied hidden>Applied to draft</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="k-input" aria-hidden="true">Message Composer, @ to mention</div>
       </div>
     </div>
   </div>

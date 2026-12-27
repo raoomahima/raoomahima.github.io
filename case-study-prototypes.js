@@ -20,19 +20,35 @@
     });
   }
 
+  function setPanel(el, on){
+    if(!el)return;
+    el.hidden=!on;
+    if(on)el.removeAttribute('inert');
+    else el.setAttribute('inert','');
+  }
+
+  function fillBar(el, ratio){
+    if(!el)return;
+    el.style.transform='scaleX('+Math.max(0, Math.min(1, ratio))+')';
+  }
+
   /* Composer */
   (function(){
     var root=document.querySelector('[data-prototype="composer"]');
     if(!root)return;
 
     var chips=$all(root, '[data-prompt]');
-    var thread=$(root, '[data-thread]');
     var panes={
       audit: $(root, '[data-pane="audit"]'),
       revenue: $(root, '[data-pane="revenue"]'),
       winback: $(root, '[data-pane="winback"]')
     };
-    var current='audit';
+    var crumb=$(root, '[data-crumb]');
+    var titles={
+      audit:'Audit abandoned cart flow',
+      revenue:'Compare Q3 email vs SMS revenue',
+      winback:'Draft win-back campaign'
+    };
     var cites={
       flow:{
         title:'Abandoned Cart flow, last 30 days',
@@ -52,42 +68,45 @@
       }
     };
 
+    function hidePop(pop){
+      if(!pop||pop.hidden)return;
+      if(reduced()){
+        pop.hidden=true;
+        pop.classList.remove('is-enter','is-open','is-exit');
+        return;
+      }
+      pop.classList.remove('is-open');
+      pop.classList.add('is-exit');
+      setTimeout(function(){
+        pop.hidden=true;
+        pop.classList.remove('is-enter','is-open','is-exit');
+      }, 140);
+    }
+
     function closePops(){
-      $all(root, '.p-cite').forEach(function(btn){btn.setAttribute('aria-expanded','false');});
-      $all(root, '[data-pop]').forEach(function(pop){pop.hidden=true;});
+      $all(root, '.k-cite').forEach(function(btn){btn.setAttribute('aria-expanded','false');});
+      $all(root, '[data-pop]').forEach(hidePop);
     }
 
     function fillPop(pop, key){
       var data=cites[key];
       if(!data||!pop)return;
-      var html='<div class="p-pop-h"><span>'+data.title+'</span><span>Terraza</span></div><div class="p-pop-b"><div class="p-grid">';
+      var html='<h4>'+data.title+'</h4><div class="k-grid">';
       data.rows.forEach(function(row){
-        html+='<span class="k">'+row[0]+'</span><span class="v p-num">'+row[1]+'</span>';
+        html+='<span class="k">'+row[0]+'</span><span class="k-num">'+row[1]+'</span>';
       });
-      html+='</div></div>';
+      html+='</div>';
       pop.innerHTML=html;
     }
 
     function showPrompt(id){
       if(!panes[id])return;
-      var changed=id!==current;
-      current=id;
       chips.forEach(function(chip){
         chip.setAttribute('aria-pressed', chip.getAttribute('data-prompt')===id?'true':'false');
       });
-      function apply(){
-        Object.keys(panes).forEach(function(key){
-          if(panes[key])panes[key].hidden=key!==id;
-        });
-        thread.classList.remove('is-swap');
-        closePops();
-      }
-      if(reduced()||!changed){
-        apply();
-        return;
-      }
-      thread.classList.add('is-swap');
-      setTimeout(apply, 120);
+      Object.keys(panes).forEach(function(key){setPanel(panes[key], key===id);});
+      if(crumb)crumb.textContent=titles[id];
+      closePops();
     }
 
     chips.forEach(function(chip){
@@ -96,7 +115,7 @@
       });
     });
 
-    $all(root, '.p-cite').forEach(function(btn){
+    $all(root, '.k-cite').forEach(function(btn){
       btn.addEventListener('click', function(){
         var key=btn.getAttribute('data-cite');
         var pop=$(root, '[data-pop="'+key+'"]');
@@ -106,6 +125,13 @@
           fillPop(pop, key);
           pop.hidden=false;
           btn.setAttribute('aria-expanded','true');
+          if(!reduced()){
+            pop.classList.add('is-enter');
+            requestAnimationFrame(function(){
+              pop.classList.remove('is-enter');
+              pop.classList.add('is-open');
+            });
+          }
         }
       });
     });
@@ -131,7 +157,7 @@
     if(draftBtn && split){
       draftBtn.addEventListener('click', function(){
         var open=split.hidden;
-        split.hidden=!open;
+        setPanel(split, open);
         split.classList.toggle('is-open', open);
         draftBtn.setAttribute('aria-expanded', open?'true':'false');
         var editor=$(split, '[data-draft-editor]');
@@ -169,7 +195,7 @@
     if(draftToggle && winEditor){
       draftToggle.addEventListener('click', function(){
         var open=winEditor.hidden;
-        winEditor.hidden=!open;
+        setPanel(winEditor, open);
         draftToggle.setAttribute('aria-expanded', open?'true':'false');
         draftToggle.textContent=open?'Hide editable draft':'Open editable draft';
       });
@@ -226,75 +252,21 @@
     var channel='Email';
 
     var steps={
-      email:{
-        kind:'Step 1 · Email',
-        title:'Launch announcement',
-        when:'Day 0',
-        channel:'Email',
-        reach:24600,
-        subject:'The Fall Collection is here',
-        body:'New linen layers, oak tables, and wool throws just landed at Terraza. Shop the first look before sizes move.'
-      },
-      wait:{
-        kind:'Wait · 2 days',
-        title:'Check engagement',
-        when:'Day 2',
-        channel:'Email',
-        reach:24600,
-        subject:'Hold for opens and orders',
-        body:'Terraza waits 2 days after the launch email, then checks who opened or placed an order before the VIP reminder.'
-      },
-      skip:{
-        kind:'Skip if opened or ordered',
-        title:'Branch rule',
-        when:'Day 2',
-        channel:'SMS',
-        reach:11240,
-        subject:'Skip people who already engaged',
-        body:'When this rule is on, the VIP reminder skips profiles who opened the launch email or placed an order.'
-      },
-      sms:{
-        kind:'Step 2 · SMS',
-        title:'VIP reminder',
-        when:'Day 2',
-        channel:'SMS',
-        reach:11240,
-        subject:'VIP reminder',
-        body:'Terraza VIP: the Fall Collection is moving quickly. Reply SHOP or visit terraza.com to finish your order.'
-      },
-      final:{
-        kind:'Step 3 · Push / WhatsApp',
-        title:'Final hours nudge',
-        when:'Day 4',
-        channel:'Push',
-        reach:16800,
-        subject:'Final hours for Fall Collection',
-        body:'Last call on Terraza Fall Collection. Free shipping ends tonight.'
-      }
+      email:{kind:'Day 0 · Email', title:'Launch announcement', when:'Day 0', channel:'Email', reach:24600},
+      wait:{kind:'Wait · 2 days', title:'Check engagement', when:'Day 2', channel:'Email', reach:24600},
+      skip:{kind:'Branch rule', title:'Skip if opened or ordered', when:'Day 2', channel:'SMS', reach:11240},
+      sms:{kind:'Day 2 · SMS', title:'VIP reminder', when:'Day 2', channel:'SMS', reach:11240},
+      final:{kind:'Day 4 · Push / WhatsApp', title:'Final hours nudge', when:'Day 4', channel:'Push', reach:16800}
     };
-
     var channelCopy={
-      Email:{
-        subject:'The Fall Collection is here',
-        body:'New linen layers, oak tables, and wool throws just landed at Terraza. Shop the first look before sizes move.'
-      },
-      SMS:{
-        subject:'VIP reminder',
-        body:'Terraza VIP: the Fall Collection is moving quickly. Reply SHOP or visit terraza.com to finish your order.'
-      },
-      Push:{
-        subject:'Final hours for Fall Collection',
-        body:'Last call on Terraza Fall Collection. Free shipping ends tonight.'
-      },
-      WhatsApp:{
-        subject:'Fall Collection, final hours',
-        body:'Hi from Terraza. Fall Collection ends tonight, and VIP sizes are almost gone. Tap to shop.'
-      }
+      Email:{subject:'The Spring linen drop is here', body:'New linen layers, oak tables, and wool throws just landed at Terraza. Shop the first look before sizes move.'},
+      SMS:{subject:'VIP reminder', body:'Terraza VIP: the Spring linen drop is moving quickly. Reply SHOP or visit terraza.com to finish your order.'},
+      Push:{subject:'Final hours for Spring linen drop', body:'Last call on Terraza Spring linen drop. Free shipping ends tonight.'},
+      WhatsApp:{subject:'Spring linen drop, final hours', body:'Hi from Terraza. Spring linen drop ends tonight, and VIP sizes are almost gone. Tap to shop.'}
     };
 
     function smsReach(){return skipOn?11240:18400;}
     function finalReach(){return skipOn?16800:18400;}
-
     function currentReach(){
       if(step==='sms'||step==='skip')return smsReach();
       if(step==='final')return finalReach();
@@ -328,14 +300,13 @@
       views.forEach(function(btn){
         btn.setAttribute('aria-pressed', btn.getAttribute('data-view')===id?'true':'false');
       });
-      if(builder)builder.hidden=id!=='builder';
-      if(perf)perf.hidden=id!=='performance';
+      setPanel(builder, id==='builder');
+      setPanel(perf, id==='performance');
     }
 
     views.forEach(function(btn){
       btn.addEventListener('click', function(){setView(btn.getAttribute('data-view'));});
     });
-
     nodes.forEach(function(btn){
       btn.addEventListener('click', function(){
         step=btn.getAttribute('data-step');
@@ -346,14 +317,12 @@
         renderInspect();
       });
     });
-
     if(skipBtn){
       skipBtn.addEventListener('click', function(){
         skipOn=!skipOn;
         renderInspect();
       });
     }
-
     $all(root, '[data-channel]').forEach(function(btn){
       btn.addEventListener('click', function(){
         channel=btn.getAttribute('data-channel');
@@ -366,18 +335,9 @@
     });
 
     var metrics={
-      revenue:{
-        Email:48620, SMS:18940, Push:6180, WhatsApp:4860,
-        format:money, total:78600, label:'Revenue'
-      },
-      click:{
-        Email:3.4, SMS:9.2, Push:4.1, WhatsApp:7.8,
-        format:function(n){return n.toFixed(1)+'%';}, total:4.8, label:'Click rate'
-      },
-      conversions:{
-        Email:612, SMS:248, Push:96, WhatsApp:74,
-        format:function(n){return Math.round(n).toLocaleString('en-US');}, total:1030, label:'Conversions'
-      }
+      revenue:{Email:48620, SMS:18940, Push:6180, WhatsApp:4860, format:money, label:'Revenue'},
+      click:{Email:3.4, SMS:9.2, Push:4.1, WhatsApp:7.8, format:function(n){return n.toFixed(1)+'%';}, label:'Click rate'},
+      conversions:{Email:612, SMS:248, Push:96, WhatsApp:74, format:function(n){return Math.round(n).toLocaleString('en-US');}, label:'Conversions'}
     };
     var metric='revenue';
 
@@ -385,9 +345,8 @@
       var pack=metrics[metric];
       var max=Math.max(pack.Email, pack.SMS, pack.Push, pack.WhatsApp);
       ['Email','SMS','Push','WhatsApp'].forEach(function(ch){
-        var fill=$(root, '[data-fill="'+ch+'"]');
+        fillBar($(root, '[data-fill="'+ch+'"]'), pack[ch]/max);
         var val=$(root, '[data-val="'+ch+'"]');
-        if(fill)fill.style.width=((pack[ch]/max)*100)+'%';
         if(val)val.textContent=pack.format(pack[ch]);
       });
       $(root, '[data-total-rev]').textContent=money(78600);
@@ -414,13 +373,7 @@
     var root=document.querySelector('[data-prototype="attribution"]');
     if(!root)return;
 
-    var state={
-      model:'data-driven',
-      emailWin:'5d',
-      smsWin:'24h',
-      bots:true
-    };
-
+    var state={model:'data-driven', emailWin:'5d', smsWin:'24h', bots:true};
     var channels=['Email','SMS','Push','Paid Social'];
     var lastTouch={Email:92400, SMS:38200, Push:11600, 'Paid Social':24800};
     var models={
@@ -431,22 +384,22 @@
     };
     var campaigns={
       'last-touch':[
-        {name:'Fall Collection Launch', value:48620},
+        {name:'Spring linen drop', value:48620},
         {name:'Abandoned Cart Flow', value:42180},
         {name:'VIP Early Access', value:21460}
       ],
       linear:[
-        {name:'Fall Collection Launch', value:46240},
+        {name:'Spring linen drop', value:46240},
         {name:'Abandoned Cart Flow', value:40410},
         {name:'VIP Early Access', value:22380}
       ],
       'time-decay':[
-        {name:'Fall Collection Launch', value:45110},
+        {name:'Spring linen drop', value:45110},
         {name:'Abandoned Cart Flow', value:39680},
         {name:'VIP Early Access', value:22740}
       ],
       'data-driven':[
-        {name:'Fall Collection Launch', value:44180},
+        {name:'Spring linen drop', value:44180},
         {name:'Abandoned Cart Flow', value:38940},
         {name:'VIP Early Access', value:23180}
       ]
@@ -457,7 +410,6 @@
       Object.keys(obj).forEach(function(k){out[k]=obj[k];});
       return out;
     }
-
     function applyWindows(base){
       var next=clone(base);
       if(state.emailWin==='7d'){next.Email+=2800; next.SMS-=1200; next.Push-=800; next['Paid Social']-=800;}
@@ -465,29 +417,18 @@
       if(state.smsWin==='72h'){next.SMS+=2100; next.Email-=1400; next.Push-=400; next['Paid Social']-=300;}
       return next;
     }
-
     function applyBots(base, filtered){
       var next=clone(base);
       if(!filtered){
-        next.Email+=6400;
-        next.SMS+=1800;
-        next.Push+=400;
-        next['Paid Social']+=200;
+        next.Email+=6400; next.SMS+=1800; next.Push+=400; next['Paid Social']+=200;
       }
       return next;
     }
-
     function total(map){
       return channels.reduce(function(sum, ch){return sum+map[ch];}, 0);
     }
-
-    function previewChannels(){
-      return applyBots(applyWindows(models[state.model]), state.bots);
-    }
-    function baselineChannels(){
-      return applyBots(clone(lastTouch), true);
-    }
-
+    function previewChannels(){return applyBots(applyWindows(models[state.model]), state.bots);}
+    function baselineChannels(){return applyBots(clone(lastTouch), true);}
     function campaignPreview(){
       var rows=campaigns[state.model].map(function(row){return {name:row.name, value:row.value};});
       if(state.emailWin==='7d')rows.forEach(function(r){r.value+=420;});
@@ -517,17 +458,15 @@
       $(root, '[data-prev-total]').textContent=money(prevTotal);
       var badge=$(root, '[data-delta]');
       badge.textContent=pct(delta);
-      badge.className='p-delta '+(delta>0.05?'up':delta<-0.05?'down':'flat');
+      badge.className='k-delta '+(delta>0.05?'up':delta<-0.05?'down':'flat');
 
       var max=0;
       channels.forEach(function(ch){max=Math.max(max, base[ch], prev[ch]);});
       channels.forEach(function(ch){
-        var bFill=$(root, '[data-base-fill="'+ch+'"]');
-        var pFill=$(root, '[data-prev-fill="'+ch+'"]');
+        fillBar($(root, '[data-base-fill="'+ch+'"]'), base[ch]/max);
+        fillBar($(root, '[data-prev-fill="'+ch+'"]'), prev[ch]/max);
         var bVal=$(root, '[data-base-val="'+ch+'"]');
         var pVal=$(root, '[data-prev-val="'+ch+'"]');
-        if(bFill)bFill.style.width=((base[ch]/max)*100)+'%';
-        if(pFill)pFill.style.width=((prev[ch]/max)*100)+'%';
         if(bVal)bVal.textContent=money(base[ch]);
         if(pVal)pVal.textContent=money(prev[ch]);
       });
@@ -539,8 +478,8 @@
         body.innerHTML=baseCamps.map(function(row, i){
           var next=prevCamps[i].value;
           var d=next-row.value;
-          var cls=d>0?'p-up':d<0?'p-down':'';
-          return '<tr><td>'+row.name+'</td><td class="p-num">'+money(row.value)+'</td><td class="p-num">'+money(next)+'</td><td class="p-num '+cls+'">'+(d>0?'+':'')+money(d)+'</td></tr>';
+          var cls=d>0?'k-up':d<0?'k-down':'';
+          return '<tr><td>'+row.name+'</td><td class="k-num">'+money(row.value)+'</td><td class="k-num">'+money(next)+'</td><td class="k-num '+cls+'">'+(d>0?'+':'')+money(d)+'</td></tr>';
         }).join('');
       }
     }
@@ -570,7 +509,6 @@
         render();
       });
     }
-
     render();
   })();
 })();
