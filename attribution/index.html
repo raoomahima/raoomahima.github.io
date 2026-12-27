@@ -340,6 +340,7 @@ strong{font-weight:600}
 @media (max-width:600px){#press-and-links .links a{grid-template-columns:minmax(0,1fr) 1rem;gap:2px 12px;padding:12px 0}#press-and-links .lk-src{grid-column:1 / -1}}
 </style>
 <link rel="stylesheet" href="../case-study.css">
+<link rel="stylesheet" href="../case-study-prototypes.css">
 </head>
 <body>
 
@@ -380,6 +381,96 @@ strong{font-weight:600}
   <h1>Multi-touch attribution reporting</h1>
   <p class="lede">I designed the reporting experience for Multi-Touch Attribution at Klaviyo, covering the model comparison view, per-channel attribution windows, and tracking controls. While data science and engineering built the attribution modeling, I focused on how marketers inspect a new model side by side before changing how revenue is reported across their account.</p>
 </header>
+
+<div class="proto-frame" data-prototype="attribution">
+  <div class="proto-hint"><span>Interactive prototype</span><span>Change the model, windows, or bot filter to preview credit</span></div>
+  <div class="proto proto-attr">
+    <div class="p-bar">
+      <div class="p-acct"><span class="p-mark" aria-hidden="true">T</span><strong>Terraza</strong><span>Attribution model preview</span></div>
+      <span class="p-live">Last 30 days</span>
+    </div>
+    <div class="p-ctrl">
+      <div>
+        <span class="p-k">Preview model</span>
+        <div class="p-pills">
+          <button type="button" class="p-pill" data-model="last-touch" aria-pressed="false">Last touch</button>
+          <button type="button" class="p-pill" data-model="linear" aria-pressed="false">Linear</button>
+          <button type="button" class="p-pill" data-model="time-decay" aria-pressed="false">Time decay</button>
+          <button type="button" class="p-pill" data-model="data-driven" aria-pressed="true">Data-driven</button>
+        </div>
+      </div>
+      <div class="p-ctrl-row">
+        <div>
+          <span class="p-k">Email window</span>
+          <div class="p-win">
+            <button type="button" data-email-win="5d" aria-pressed="true">5d</button>
+            <button type="button" data-email-win="7d" aria-pressed="false">7d</button>
+            <button type="button" data-email-win="14d" aria-pressed="false">14d</button>
+          </div>
+        </div>
+        <div>
+          <span class="p-k">SMS window</span>
+          <div class="p-win">
+            <button type="button" data-sms-win="24h" aria-pressed="true">24h</button>
+            <button type="button" data-sms-win="72h" aria-pressed="false">72h</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="p-toggle" data-bots aria-pressed="true">
+        <span><strong>Exclude Apple MPP and bot clicks</strong><br><span class="p-muted">Removes inflated opens and automated clicks from attributed revenue</span></span>
+        <span class="p-switch" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="p-out">
+      <div class="p-compare">
+        <div class="p-card"><span class="k">Baseline · Last touch</span><span class="v" data-base-total>$167,000</span></div>
+        <div class="p-card"><span class="k">Preview</span><span class="v" data-prev-total>$167,000</span></div>
+        <div class="p-delta flat" data-delta>0.0%</div>
+      </div>
+      <div class="p-abars">
+        <div class="p-arow">
+          <div class="top"><span>Email</span></div>
+          <div class="p-dual">
+            <div class="ln"><span>Baseline</span><div class="p-track"><div class="p-fill base" data-base-fill="Email"></div></div><span class="p-num" data-base-val="Email">$92,400</span></div>
+            <div class="ln"><span>Preview</span><div class="p-track"><div class="p-fill" data-prev-fill="Email"></div></div><span class="p-num" data-prev-val="Email">$78,200</span></div>
+          </div>
+        </div>
+        <div class="p-arow">
+          <div class="top"><span>SMS</span></div>
+          <div class="p-dual">
+            <div class="ln"><span>Baseline</span><div class="p-track"><div class="p-fill base" data-base-fill="SMS"></div></div><span class="p-num" data-base-val="SMS">$38,200</span></div>
+            <div class="ln"><span>Preview</span><div class="p-track"><div class="p-fill" data-prev-fill="SMS"></div></div><span class="p-num" data-prev-val="SMS">$41,800</span></div>
+          </div>
+        </div>
+        <div class="p-arow">
+          <div class="top"><span>Push</span></div>
+          <div class="p-dual">
+            <div class="ln"><span>Baseline</span><div class="p-track"><div class="p-fill base" data-base-fill="Push"></div></div><span class="p-num" data-base-val="Push">$11,600</span></div>
+            <div class="ln"><span>Preview</span><div class="p-track"><div class="p-fill" data-prev-fill="Push"></div></div><span class="p-num" data-prev-val="Push">$16,400</span></div>
+          </div>
+        </div>
+        <div class="p-arow">
+          <div class="top"><span>Paid Social</span></div>
+          <div class="p-dual">
+            <div class="ln"><span>Baseline</span><div class="p-track"><div class="p-fill base" data-base-fill="Paid Social"></div></div><span class="p-num" data-base-val="Paid Social">$24,800</span></div>
+            <div class="ln"><span>Preview</span><div class="p-track"><div class="p-fill" data-prev-fill="Paid Social"></div></div><span class="p-num" data-prev-val="Paid Social">$30,600</span></div>
+          </div>
+        </div>
+      </div>
+      <span class="p-k">Top campaigns delta</span>
+      <div class="p-camp">
+        <table class="p-table">
+          <thead><tr><th>Campaign</th><th>Baseline</th><th>Preview</th><th>Delta</th></tr></thead>
+          <tbody data-camp-body>
+            <tr><td>Fall Collection Launch</td><td>$48,620</td><td>$44,180</td><td class="p-down">-$4,440</td></tr>
+            <tr><td>Abandoned Cart Flow</td><td>$42,180</td><td>$38,940</td><td class="p-down">-$3,240</td></tr>
+            <tr><td>VIP Early Access</td><td>$21,460</td><td>$23,180</td><td class="p-up">+$1,720</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section id="problem">
   <h2>The opportunity</h2>
@@ -547,5 +638,6 @@ strong{font-weight:600}
 </article>
 
 <script src="../case-study.js"></script>
+<script src="../case-study-prototypes.js"></script>
 </body>
 </html>

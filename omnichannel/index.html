@@ -536,6 +536,7 @@ strong{font-weight:600}
 .shot .shot-cap,.shot .cap,.shot>figcaption{margin:10px 0 0;font-size:0.78rem;line-height:1.5;color:var(--mid)}
 </style>
 <link rel="stylesheet" href="../case-study.css">
+<link rel="stylesheet" href="../case-study-prototypes.css">
 </head>
 <body>
 
@@ -577,6 +578,77 @@ strong{font-weight:600}
   <h1>Omnichannel campaign builder: four channels in one canvas</h1>
   <p class="lede">As Lead Product Designer in the campaigns space at Klaviyo, I led the cross-channel follow-up message experience and helped set the direction for omnichannel orchestration across email, SMS, push, and WhatsApp. Instead of building a separate campaign for every channel and audience, marketers plan, schedule, and measure multi-day promotions from one canvas.</p>
 </header>
+
+<div class="proto-frame" data-prototype="omnichannel">
+  <div class="proto-hint"><span>Interactive prototype</span><span>Click a step, toggle the skip rule, or switch views</span></div>
+  <div class="proto proto-omni">
+    <div class="p-bar">
+      <div class="p-acct"><span class="p-mark" aria-hidden="true">T</span><strong>Terraza</strong><span>Fall Collection Launch</span></div>
+      <div class="p-seg" role="group" aria-label="Campaign view">
+        <button type="button" data-view="builder" aria-pressed="true">Builder</button>
+        <button type="button" data-view="performance" aria-pressed="false">Channel performance</button>
+      </div>
+    </div>
+    <div data-panel="builder">
+      <div class="p-omni">
+        <div class="p-rail">
+          <button type="button" class="p-node" data-step="email" aria-pressed="true"><span class="nk">Step 1 · Email · Day 0</span><span class="nt">Launch announcement</span></button>
+          <div class="p-conn" aria-hidden="true"></div>
+          <button type="button" class="p-node" data-step="wait" aria-pressed="false"><span class="nk">Wait · 2 days</span><span class="nt">Check engagement</span></button>
+          <div class="p-conn" aria-hidden="true"></div>
+          <button type="button" class="p-node" data-step="skip" aria-pressed="false"><span class="nk">Branch rule</span><span class="nt">Skip if opened or ordered</span></button>
+          <div class="p-conn" aria-hidden="true"></div>
+          <button type="button" class="p-node" data-step="sms" aria-pressed="false"><span class="nk">Step 2 · SMS · Day 2</span><span class="nt">VIP reminder · 11,240</span></button>
+          <div class="p-conn" aria-hidden="true"></div>
+          <button type="button" class="p-node" data-step="final" aria-pressed="false"><span class="nk">Step 3 · Push / WhatsApp · Day 4</span><span class="nt">Final hours nudge</span></button>
+        </div>
+        <div class="p-inspect">
+          <span class="p-badge" data-insp-badge>Email</span>
+          <p class="p-k" style="margin-top:8px" data-insp-kind>Step 1 · Email</p>
+          <strong data-insp-title>Launch announcement</strong>
+          <p class="p-muted" data-insp-when>Day 0</p>
+          <div class="p-pills" data-channel-pills>
+            <button type="button" class="p-pill" data-channel="Email" aria-pressed="true">Email</button>
+            <button type="button" class="p-pill" data-channel="SMS" aria-pressed="false">SMS</button>
+            <button type="button" class="p-pill" data-channel="Push" aria-pressed="false">Push</button>
+            <button type="button" class="p-pill" data-channel="WhatsApp" aria-pressed="false">WhatsApp</button>
+          </div>
+          <div class="p-preview">
+            <p class="subj" data-insp-subject>The Fall Collection is here</p>
+            <p data-insp-body>New linen layers, oak tables, and wool throws just landed at Terraza. Shop the first look before sizes move.</p>
+          </div>
+          <p class="p-reach p-num" data-insp-reach>24,600 estimated recipients</p>
+          <button type="button" class="p-toggle" data-skip aria-pressed="true" style="margin-top:10px">
+            <span><strong>Skip if opened or ordered</strong><br><span class="p-muted" data-skip-label>On: skip opened or ordered</span></span>
+            <span class="p-switch" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div data-panel="performance" hidden>
+      <div class="p-perf">
+        <span class="p-k">Compare channels by</span>
+        <div class="p-pills">
+          <button type="button" class="p-pill" data-metric="revenue" aria-pressed="true">Revenue</button>
+          <button type="button" class="p-pill" data-metric="click" aria-pressed="false">Click rate</button>
+          <button type="button" class="p-pill" data-metric="conversions" aria-pressed="false">Conversions</button>
+        </div>
+        <div class="p-sum">
+          <div><span class="k">Revenue</span><span class="v" data-total-rev>$78,600</span></div>
+          <div><span class="k">Click rate</span><span class="v" data-total-click>4.8%</span></div>
+          <div><span class="k">Conversions</span><span class="v" data-total-conv>1,030</span></div>
+        </div>
+        <p class="p-k" data-metric-label>Revenue</p>
+        <div class="p-bars">
+          <div class="p-barow"><span class="nm">Email</span><div class="p-track"><div class="p-fill" data-fill="Email"></div></div><span class="vl" data-val="Email">$48,620</span></div>
+          <div class="p-barow"><span class="nm">SMS</span><div class="p-track"><div class="p-fill" data-fill="SMS"></div></div><span class="vl" data-val="SMS">$18,940</span></div>
+          <div class="p-barow"><span class="nm">Push</span><div class="p-track"><div class="p-fill" data-fill="Push"></div></div><span class="vl" data-val="Push">$6,180</span></div>
+          <div class="p-barow"><span class="nm">WhatsApp</span><div class="p-track"><div class="p-fill" data-fill="WhatsApp"></div></div><span class="vl" data-val="WhatsApp">$4,860</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section id="opportunity">
   <h2>The opportunity</h2>
@@ -772,6 +844,7 @@ strong{font-weight:600}
 
 
 <script src="../case-study.js"></script>
+<script src="../case-study-prototypes.js"></script>
 <script>
 (function(){
   function scaleDraft(){

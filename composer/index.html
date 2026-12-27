@@ -507,6 +507,7 @@ strong{font-weight:600}
 }
 </style>
 <link rel="stylesheet" href="../case-study.css">
+<link rel="stylesheet" href="../case-study-prototypes.css">
 </head>
 <body>
 
@@ -548,6 +549,109 @@ strong{font-weight:600}
   <h1>Composer: a co-working agent for marketers</h1>
   <p class="lede">I led design for Composer, Klaviyo's marketing agent. Marketers use it to analyze performance, audit flows, and generate campaigns without doing that work across tabs and spreadsheets. I designed the audit, citation, and draft patterns from an early prototype with product, engineering, and data science, and co-authored our eval framework so answers held up in real accounts. In its first month after launch, Composer reached 95K+ marketers, grew to 10K+ daily active accounts, and saw customers use 46% of the campaigns it generated.</p>
 </header>
+
+<div class="proto-frame" data-prototype="composer">
+  <div class="proto-hint"><span>Interactive prototype</span><span>Click a prompt to switch the conversation</span></div>
+  <div class="proto proto-composer">
+    <div class="p-bar">
+      <div class="p-acct"><span class="p-mark" aria-hidden="true">T</span><strong>Terraza</strong><span>Composer</span></div>
+      <span class="p-live">Live account</span>
+    </div>
+    <div class="p-body">
+      <span class="p-k">Try a prompt</span>
+      <div class="p-chips" role="tablist" aria-label="Composer prompts">
+        <button type="button" class="p-chip" data-prompt="audit" aria-pressed="true">Audit abandoned cart flow</button>
+        <button type="button" class="p-chip" data-prompt="revenue" aria-pressed="false">Compare Q3 email vs SMS revenue</button>
+        <button type="button" class="p-chip" data-prompt="winback" aria-pressed="false">Draft win-back campaign</button>
+      </div>
+      <div class="p-thread" data-thread>
+        <div data-pane="audit">
+          <div class="p-user"><span class="p-bubble">Audit abandoned cart flow</span></div>
+          <div class="p-reply">
+            <p>Terraza's Abandoned Cart flow is live, but three checks need attention. Ranked by likely revenue impact:</p>
+            <ol class="p-fix">
+              <li>Email 1 still waits 1 hour. Moving the delay to 4 hours should recover more carts without colliding with checkout. <button type="button" class="p-cite" data-cite="flow" aria-expanded="false">[Flow performance · 30d]</button></li>
+              <li>1,240 profiles entered Abandoned Cart and Browse Abandonment in the same 48 hours. Add a flow filter so the two automations stop competing. <button type="button" class="p-cite" data-cite="overlap" aria-expanded="false">[Trigger overlap]</button></li>
+              <li>The product block still has no fallback, so a delayed catalog sync can send an empty cart reminder.</li>
+            </ol>
+            <div class="p-pop" data-pop="flow" hidden></div>
+            <div class="p-pop" data-pop="overlap" hidden></div>
+            <div class="p-actions">
+              <button type="button" class="p-btn" data-draft-open aria-expanded="false">Draft fix</button>
+            </div>
+            <div class="p-split" data-draft hidden>
+              <div class="p-pane">
+                <span class="p-label">Live flow</span>
+                <p>Abandoned Cart · Email 1 delay: <strong data-live-delay>1 hour</strong></p>
+                <p data-live-copy data-default="Your Terraza cart is waiting. Complete checkout to keep the pieces you picked.">Your Terraza cart is waiting. Complete checkout to keep the pieces you picked.</p>
+              </div>
+              <div class="p-pane" data-draft-editor hidden>
+                <span class="p-label">Proposed draft</span>
+                <label class="p-label" for="composer-delay">Email 1 delay</label>
+                <input class="p-field" id="composer-delay" data-delay value="4 hours">
+                <label class="p-label" for="composer-copy" style="margin-top:8px">Email copy</label>
+                <textarea class="p-field" id="composer-copy" data-copy rows="3">Your Terraza cart is still reserved. Finish checkout in the next few hours and we will hold the pieces you picked.</textarea>
+                <div class="p-actions">
+                  <button type="button" class="p-btn" data-apply>Apply to draft</button>
+                  <button type="button" class="p-btn ghost" data-undo hidden>Undo</button>
+                  <span class="p-applied" data-applied hidden>Applied to draft</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-pane="revenue" hidden>
+          <div class="p-user"><span class="p-bubble">Compare Q3 email vs SMS revenue</span></div>
+          <div class="p-reply">
+            <p>In Q3, Terraza email drove more total revenue, while SMS converted a smaller audience at a higher click rate. <button type="button" class="p-cite" data-cite="orders" aria-expanded="false">[Placed Order · Q3]</button> <button type="button" class="p-cite" data-cite="sms" aria-expanded="false">[SMS Attribution]</button></p>
+            <table class="p-table">
+              <thead><tr><th>Channel</th><th>Revenue</th><th>Orders</th><th>Click rate</th></tr></thead>
+              <tbody>
+                <tr><td>Email</td><td>$186,420</td><td>2,148</td><td>2.6%</td></tr>
+                <tr><td>SMS</td><td>$64,280</td><td>812</td><td>8.1%</td></tr>
+              </tbody>
+            </table>
+            <div class="p-pop" data-pop="orders" hidden></div>
+            <div class="p-pop" data-pop="sms" hidden></div>
+            <div class="p-next">
+              <strong>Recommended next action</strong>
+              Send an SMS follow-up to Fall Collection Launch non-openers. SMS already accounts for 25.6% of Q3 placed-order revenue, and the click rate is more than 3 times email.
+            </div>
+          </div>
+        </div>
+        <div data-pane="winback" hidden>
+          <div class="p-user"><span class="p-bubble">Draft win-back campaign</span></div>
+          <div class="p-reply">
+            <p>Ready to review: a Terraza win-back email for <strong>Lapsed 60d+ VIPs</strong> (1,842 profiles, $214 average order).</p>
+            <div class="p-mail">
+              <h4 data-subject-live>Your Terraza picks are still here</h4>
+              <p data-body-live>It has been a while. The linen layers and oak table you saved are still in stock. Take 10% off with TERRAZA10 before Sunday.</p>
+            </div>
+            <div class="p-actions">
+              <button type="button" class="p-btn ghost" data-winback-toggle aria-expanded="false">Open editable draft</button>
+            </div>
+            <div class="p-split is-open" data-winback-editor hidden>
+              <div class="p-pane">
+                <span class="p-label">Tone</span>
+                <div class="p-pills">
+                  <button type="button" class="p-pill" data-tone="Direct" aria-pressed="true">Direct</button>
+                  <button type="button" class="p-pill" data-tone="Warm" aria-pressed="false">Warm</button>
+                </div>
+                <label class="p-label" for="composer-subject" style="margin-top:10px">Subject line</label>
+                <input class="p-field" id="composer-subject" data-subject value="Your Terraza picks are still here">
+                <div class="p-actions">
+                  <button type="button" class="p-btn" data-winback-apply>Apply to draft</button>
+                  <button type="button" class="p-btn ghost" data-winback-undo hidden>Undo</button>
+                  <span class="p-applied" data-winback-applied hidden>Applied to draft</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section id="problem">
   <h2>The opportunity</h2>
@@ -815,6 +919,7 @@ strong{font-weight:600}
 </article>
 
 <script src="../case-study.js"></script>
+<script src="../case-study-prototypes.js"></script>
 <script>
 (function(){
   function scaleDraft(){

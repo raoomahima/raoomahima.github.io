@@ -238,6 +238,10 @@
     var lastTrigger=null;
     var closing=false;
 
+    function inPrototype(el){
+      return !!(el&&el.closest&&el.closest('[data-prototype], .proto-frame'));
+    }
+
     function captionFor(shot){
       if(!shot)return '';
       var node=shot.querySelector('.shot-cap, .cap, figcaption');
@@ -329,7 +333,7 @@
     [].slice.call(article.querySelectorAll('.gifplayer')).forEach(function(player){
       var img=player.querySelector('img');
       var shot=player.closest('.shot');
-      if(!img)return;
+      if(!img||inPrototype(player))return;
       function openFrom(trigger){
         openPreview({
           src: player.gifSrc || img.getAttribute('data-gif') || img.currentSrc || img.src,
@@ -346,7 +350,7 @@
     });
 
     [].slice.call(article.querySelectorAll('img')).forEach(function(img){
-      if(img.closest('.gifplayer')||img.closest('.lightbox'))return;
+      if(img.closest('.gifplayer')||img.closest('.lightbox')||inPrototype(img))return;
       var shot=img.closest('.shot');
       function openFrom(trigger){
         openPreview({
@@ -365,7 +369,7 @@
     });
 
     [].slice.call(article.querySelectorAll('.shot')).forEach(function(shot){
-      if(shot.querySelector('img')||shot.querySelector('.gifplayer'))return;
+      if(inPrototype(shot)||shot.querySelector('img')||shot.querySelector('.gifplayer'))return;
       var visual=shot.querySelector('.pg-stage')||shot.querySelector('.ui');
       if(!visual)return;
       function openFrom(trigger){
