@@ -581,83 +581,159 @@ strong{font-weight:600}
 
 <div class="proto-frame" data-prototype="omnichannel">
   <div class="proto-hint">Interactive prototype</div>
-  <div class="k-shell">
-    <aside class="k-nav" aria-label="Klaviyo">
-      <div class="k-logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 3.5h12v2.2L8 13 2 5.7V3.5Z" fill="currentColor"/></svg><span>Klaviyo</span></div>
-      <nav class="k-nav-list">
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7.2 8 3l5 4.2V13H9.5V9.5h-3V13H3V7.2Z"/></svg>Home</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9v7h-9zM6 8h4"/></svg>Composer</button>
-        <button type="button" class="k-nav-item" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10v7H3zM5.5 7h5M5.5 9.5h3.5"/></svg>Campaigns</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v3H4zM4 9.5h8v3H4zM8 6.5v3"/></svg>Flows</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4h9v8h-9zM6 7h4"/></svg>Forms</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="6.5" r="2"/><path d="M3.5 12c.4-1.8 1.6-2.7 2.5-2.7S8.1 10.2 8.5 12M10 7.2a1.7 1.7 0 1 0 0-3.2M10.4 12c.3-1.3 1.1-2 2.1-2"/></svg>Audience</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v9H4zM6 6h4M6 8.5h4M6 11h2.5"/></svg>Content</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5V8M7 12.5V5M10.5 12.5V7M14 12.5V3.5"/></svg>Analytics</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 2.8v1.4M8 11.8v1.4M2.8 8h1.4M11.8 8h1.4M4.2 4.2l1 1M10.8 10.8l1 1M11.8 4.2l-1 1M5.2 10.8l-1 1"/></svg>Settings</button>
+  <div class="k-app k-omni-app">
+    <aside class="k-rail" aria-label="Klaviyo">
+      <div class="k-rail-logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.2 2.4h11.6v3.1L8 13.6 2.2 5.5V2.4Zm0 0h3.1v3.4L2.2 4.2V2.4Z" fill="currentColor"/></svg></div>
+      <nav class="k-rail-list">
+        <button type="button" class="k-rail-item" aria-label="Search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7.2 8 3l5 4.2V13H9.5V9.5h-3V13H3V7.2Z"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Composer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.4 9.1 6.2 13 7.2 9.1 8.3 8 12.1 6.9 8.3 3 7.2 6.9 6.2 8 2.4Z"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Campaigns" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.2 13 3.5 9.2 13 8 9.2 3 8.2Z"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Flows"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v3H4zM4 9.5h8v3H4zM8 6.5v3"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Forms"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4h9v8h-9zM6 7h4"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Audience"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="6.5" r="2"/><path d="M3.5 12c.4-1.8 1.6-2.7 2.5-2.7S8.1 10.2 8.5 12"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Content"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v9H4zM6 6h4M6 8.5h4"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Analytics"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5V8M7 12.5V5M10.5 12.5V7M14 12.5V3.5"/></svg></button>
       </nav>
-      <div class="k-account"><span class="k-avatar" aria-hidden="true">T</span><strong>Terraza</strong></div>
+      <div class="k-rail-foot">
+        <button type="button" class="k-rail-item" aria-label="Apps"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="4" height="4" rx=".6"/><rect x="9" y="3" width="4" height="4" rx=".6"/><rect x="3" y="9" width="4" height="4" rx=".6"/><rect x="9" y="9" width="4" height="4" rx=".6"/></svg></button>
+        <button type="button" class="k-rail-item k-bell" aria-label="Notifications"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.2h7.6L11 9.4V7.1A3 3 0 0 0 5 7.1v2.3L4.2 11.2ZM6.6 12.4a1.4 1.4 0 0 0 2.8 0"/></svg></button>
+        <button type="button" class="k-rail-item" aria-label="Help"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M6.4 6.3a1.6 1.6 0 1 1 2.3 1.4c-.6.3-.9.7-.9 1.3M8 11.2h.01"/></svg></button>
+        <span class="k-avatar" aria-hidden="true">TE</span>
+      </div>
     </aside>
     <div class="k-stage">
-      <div class="k-mobile"><span class="k-avatar" aria-hidden="true">T</span><strong>Terraza</strong><span>Campaigns</span></div>
-      <div class="k-top">
-        <div class="k-crumb"><strong>Spring linen drop</strong><span>Campaigns / Omnichannel</span></div>
-        <div class="k-tabs" role="tablist" aria-label="Campaign view">
-          <button type="button" class="k-tab" data-view="builder" aria-pressed="true">Builder</button>
-          <button type="button" class="k-tab" data-view="performance" aria-pressed="false">Channel performance</button>
+      <div class="k-mobile"><span class="k-avatar" aria-hidden="true">TE</span><strong>Terraza</strong><span>Campaigns</span></div>
+      <div class="k-top k-omni-top">
+        <div class="k-crumb">
+          <strong>Campaigns / Terraza, Omnichannel Spring Drop</strong>
+          <svg class="k-checkok" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m5.2 8.1 1.8 1.8 3.8-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <button type="button" class="k-iconbtn" aria-label="Campaign actions"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3.5" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="8" cy="12.5" r="1"/></svg></button>
+        </div>
+        <div class="k-actions">
+          <div class="k-seg" role="tablist" aria-label="Campaign view">
+            <button type="button" data-view="builder" aria-pressed="true">Builder</button>
+            <button type="button" data-view="performance" aria-pressed="false">Channel performance</button>
+          </div>
+          <button type="button" class="k-iconbtn" data-analytics aria-pressed="false" aria-label="Channel performance"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5V8M7 12.5V5M10.5 12.5V7M14 12.5V3.5"/></svg></button>
+          <button type="button" class="k-iconbtn" aria-label="Campaign settings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.1"/><path d="M8 2.8v1.3M8 11.9v1.3M2.8 8h1.3M11.9 8h1.3M4.3 4.3l.9.9M10.8 10.8l.9.9M11.7 4.3l-.9.9M5.2 10.8l-.9.9"/></svg></button>
         </div>
       </div>
       <div data-panel="builder">
-        <div class="k-canvas">
-          <div class="k-path">
-            <div class="k-audience"><strong>Terraza VIPs</strong><span>24,600 profiles</span></div>
-            <button type="button" class="k-node" data-step="email" aria-pressed="true"><span class="nk">Day 0 · Email</span><span class="nt">Launch announcement</span></button>
-            <button type="button" class="k-node" data-step="wait" aria-pressed="false"><span class="nk">Wait · 2 days</span><span class="nt">Check engagement</span></button>
-            <button type="button" class="k-node" data-step="skip" aria-pressed="false"><span class="nk">Branch rule</span><span class="nt">Skip if opened or ordered</span></button>
-            <button type="button" class="k-node" data-step="sms" aria-pressed="false"><span class="nk">Day 2 · SMS</span><span class="nt">VIP reminder · 11,240</span></button>
-            <button type="button" class="k-node" data-step="final" aria-pressed="false"><span class="nk">Day 4 · Push / WhatsApp</span><span class="nt">Final hours nudge</span></button>
-          </div>
-          <div class="k-inspect">
-            <span class="k-badge" data-insp-badge>Email</span>
-            <p class="k-muted" style="margin-top:8px" data-insp-kind>Day 0 · Email</p>
-            <strong data-insp-title>Launch announcement</strong>
-            <p class="k-muted" data-insp-when>Day 0</p>
-            <div class="k-pills" data-channel-pills style="margin-top:10px">
-              <button type="button" class="k-pill" data-channel="Email" aria-pressed="true">Email</button>
-              <button type="button" class="k-pill" data-channel="SMS" aria-pressed="false">SMS</button>
-              <button type="button" class="k-pill" data-channel="Push" aria-pressed="false">Push</button>
-              <button type="button" class="k-pill" data-channel="WhatsApp" aria-pressed="false">WhatsApp</button>
+        <div class="k-builder">
+          <aside class="k-drawer" aria-label="Add follow-up message">
+            <div class="k-drawer-h"><strong>Add follow-up message</strong><button type="button" class="k-iconbtn" aria-label="Close follow-up drawer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4 4 12"/></svg></button></div>
+            <div class="k-drawer-b">
+              <label class="k-label" for="omni-follow-name">Name *</label>
+              <input class="k-field" id="omni-follow-name" data-follow-name value="Text message 1 (Follow up of Email 1, VIP Launch)">
+              <span class="k-label" style="margin-top:12px">Select a channel</span>
+              <button type="button" class="k-chan" data-channel="Email" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="8" rx="1"/><path d="m2.5 5 5.5 3.5L13.5 5"/></svg>Email</button>
+              <button type="button" class="k-chan" data-channel="Text message" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9v6.2H7.2L4.5 13V10.7H3.5z"/></svg>Text message</button>
+              <button type="button" class="k-chan" data-channel="WhatsApp" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12.2 4.6 10A4.6 4.6 0 1 1 6.2 12L4 12.2Z"/></svg>WhatsApp</button>
+              <button type="button" class="k-chan" data-channel="Push" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="2.8" width="6" height="10.4" rx="1.2"/><path d="M7.2 11.4h1.6"/></svg>Push</button>
+              <span class="k-label" style="margin-top:10px">Select type</span>
+              <div class="k-types">
+                <button type="button" class="k-type" data-type="Engagement" aria-pressed="true"><strong>Engagement</strong><span>Filter by previous message engagement.</span></button>
+                <button type="button" class="k-type" data-type="Custom" aria-pressed="false"><strong>Custom</strong><span>Create audience filter from scratch.</span></button>
+              </div>
+              <div data-engage-block>
+                <span class="k-label">Engagement type</span>
+                <button type="button" class="k-radio" data-engage="Not opened" aria-pressed="true"><span class="k-dot" aria-hidden="true"></span><span><strong>Not opened</strong><span>Has received the previous message but has not opened.</span></span></button>
+                <button type="button" class="k-radio" data-engage="Not clicked" aria-pressed="false"><span class="k-dot" aria-hidden="true"></span><span><strong>Not clicked</strong><span>Has received and opened the previous message but has not clicked.</span></span></button>
+              </div>
+              <p class="k-num" data-reach style="margin-top:8px">11,240 estimated recipients</p>
             </div>
-            <div class="k-preview">
-              <p class="subj" data-insp-subject>The Spring linen drop is here</p>
-              <p data-insp-body>New linen layers, oak tables, and wool throws just landed at Terraza. Shop the first look before sizes move.</p>
+            <div class="k-drawer-f"><button type="button" class="k-btn" data-add style="width:100%">Add to canvas</button></div>
+          </aside>
+          <div class="k-cal">
+            <div class="k-cal-grid">
+              <div class="k-cal-h"></div>
+              <div class="k-cal-h">Wednesday, Oct 14</div>
+              <div class="k-cal-h">Thursday, Oct 15</div>
+              <div class="k-cal-h">Friday, Oct 16</div>
+              <div class="k-lane">1
+                <button type="button" aria-label="Duplicate lane 1"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M4 10.5V4.5A1 1 0 0 1 5 3.5h6"/></svg></button>
+                <button type="button" aria-label="Move lane 1 up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12V4M5 7l3-3 3 3"/></svg></button>
+                <button type="button" aria-label="Move lane 1 down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4v8M5 9l3 3 3-3"/></svg></button>
+                <button type="button" aria-label="Delete lane 1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 5h8M6.5 5V3.8h3V5M5.5 5v7.2h5V5"/></svg></button>
+              </div>
+              <div class="k-cell">
+                <button type="button" class="k-msg" data-msg="email1" aria-pressed="true">
+                  <span class="mh"><span class="mt">Email 1, VIP Launch</span></span>
+                  <span class="mw">Oct 14, 2026, 10:00 AM</span>
+                  <span class="ms">The Spring linen drop is here</span>
+                  <span class="k-preview-mini">TERRAZA</span>
+                  <span class="k-status">Sent</span>
+                </button>
+              </div>
+              <div class="k-cell">
+                <button type="button" class="k-msg" data-msg="email2" aria-pressed="false">
+                  <span class="mh"><span class="mt">Email 2, Reminder</span></span>
+                  <span class="mw">Oct 15, 2026, 4:00 PM</span>
+                  <span class="ms">Still time to shop Spring linen</span>
+                  <span class="k-preview-mini">TERRAZA</span>
+                  <span class="k-status">Sent</span>
+                </button>
+                <button type="button" class="k-msg" data-follow-card hidden style="margin-top:8px" data-msg="follow" aria-pressed="false">
+                  <span class="mh"><span class="mt" data-follow-title>Text message 1, Follow up</span></span>
+                  <span class="mw">Oct 15, 2026, 6:00 PM</span>
+                  <span class="ms" data-follow-reach>11,240 recipients</span>
+                  <span class="k-status">Draft</span>
+                </button>
+              </div>
+              <div class="k-cell">
+                <button type="button" class="k-msg" data-msg="wa1" aria-pressed="false">
+                  <span class="mh"><span class="mt">WhatsApp 1, Final Hours</span></span>
+                  <span class="mw">Oct 16, 2026, 6:00 PM</span>
+                  <span class="ms">Final hours for Spring linen drop</span>
+                  <span class="k-preview-mini">TERRAZA</span>
+                  <span class="k-status cancel">Canceled</span>
+                </button>
+              </div>
+              <div class="k-lane">2
+                <button type="button" aria-label="Duplicate lane 2"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="7" height="7" rx="1"/><path d="M4 10.5V4.5A1 1 0 0 1 5 3.5h6"/></svg></button>
+                <button type="button" aria-label="Move lane 2 up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12V4M5 7l3-3 3 3"/></svg></button>
+                <button type="button" aria-label="Move lane 2 down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 4v8M5 9l3 3 3-3"/></svg></button>
+                <button type="button" aria-label="Delete lane 2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 5h8M6.5 5V3.8h3V5M5.5 5v7.2h5V5"/></svg></button>
+              </div>
+              <div class="k-cell"></div>
+              <div class="k-cell"></div>
+              <div class="k-cell"></div>
             </div>
-            <p class="k-num" style="margin-top:10px" data-insp-reach>24,600 estimated recipients</p>
-            <button type="button" class="k-toggle" data-skip aria-pressed="true">
-              <span><strong>Skip if opened or ordered</strong><br><span class="k-muted" data-skip-label>On: skip opened or ordered</span></span>
-              <span class="k-switch" aria-hidden="true"></span>
-            </button>
+            <div class="k-zoom" aria-label="Canvas zoom">
+              <button type="button" aria-label="Zoom in">+</button>
+              <span>100%</span>
+              <button type="button" aria-label="Zoom out">-</button>
+            </div>
           </div>
         </div>
       </div>
       <div data-panel="performance" hidden inert>
         <div class="k-perf">
-          <span class="k-label">Filter by metric</span>
-          <div class="k-pills">
-            <button type="button" class="k-pill" data-metric="revenue" aria-pressed="true">Revenue</button>
-            <button type="button" class="k-pill" data-metric="click" aria-pressed="false">Click rate</button>
-            <button type="button" class="k-pill" data-metric="conversions" aria-pressed="false">Conversions</button>
+          <div class="k-perf-card">
+            <div class="k-banner"><i>i</i><span>Campaign revenue, recipients, engagement, and deliverability metrics are totaled from across all messages.</span></div>
+            <div class="k-kpis" style="margin-top:12px">
+              <div><span class="k">Placed order value</span><span class="v">$78,600</span></div>
+              <div><span class="k">Placed order rate</span><span class="v">0.42%</span></div>
+              <div><span class="k">Click rate</span><span class="v">4.8%</span></div>
+              <div><span class="k">Total recipients</span><span class="v">24,600</span></div>
+            </div>
           </div>
-          <div class="k-sum">
-            <div><span class="k">Placed order value</span><span class="v" data-total-rev>$78,600</span></div>
-            <div><span class="k">Click rate</span><span class="v" data-total-click>4.8%</span></div>
-            <div><span class="k">Conversions</span><span class="v" data-total-conv>1,030</span></div>
-          </div>
-          <p class="k-label" data-metric-label>Revenue</p>
-          <div class="k-bars">
-            <div class="k-barow"><span>Email</span><div class="k-track"><div class="k-fill" data-fill="Email"></div></div><span class="vl" data-val="Email">$48,620</span></div>
-            <div class="k-barow"><span>SMS</span><div class="k-track"><div class="k-fill" data-fill="SMS"></div></div><span class="vl" data-val="SMS">$18,940</span></div>
-            <div class="k-barow"><span>Push</span><div class="k-track"><div class="k-fill" data-fill="Push"></div></div><span class="vl" data-val="Push">$6,180</span></div>
-            <div class="k-barow"><span>WhatsApp</span><div class="k-track"><div class="k-fill" data-fill="WhatsApp"></div></div><span class="vl" data-val="WhatsApp">$4,860</span></div>
+          <div class="k-perf-card">
+            <strong>Campaign channel engagement</strong>
+            <span class="k-label" style="margin-top:10px">Filter by metric</span>
+            <div class="k-pills">
+              <button type="button" class="k-pill" data-metric="revenue" aria-pressed="true">Revenue</button>
+              <button type="button" class="k-pill" data-metric="click" aria-pressed="false">Click rate</button>
+              <button type="button" class="k-pill" data-metric="conversions" aria-pressed="false">Conversions</button>
+            </div>
+            <p class="k-label" data-metric-label style="margin-top:12px">Placed order value</p>
+            <div class="k-bars">
+              <div class="k-barow"><span>Email</span><div class="k-track"><div class="k-fill" data-fill="Email"></div></div><span class="vl" data-val="Email">$48,620</span></div>
+              <div class="k-barow"><span>Text message</span><div class="k-track"><div class="k-fill teal" data-fill="SMS"></div></div><span class="vl" data-val="SMS">$18,940</span></div>
+              <div class="k-barow"><span>Push</span><div class="k-track"><div class="k-fill" data-fill="Push"></div></div><span class="vl" data-val="Push">$6,180</span></div>
+              <div class="k-barow"><span>WhatsApp</span><div class="k-track"><div class="k-fill teal" data-fill="WhatsApp"></div></div><span class="vl" data-val="WhatsApp">$4,860</span></div>
+            </div>
           </div>
         </div>
       </div>

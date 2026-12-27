@@ -384,111 +384,115 @@ strong{font-weight:600}
 
 <div class="proto-frame" data-prototype="attribution">
   <div class="proto-hint">Interactive prototype</div>
-  <div class="k-shell">
-    <aside class="k-nav" aria-label="Klaviyo">
-      <div class="k-logo" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 3.5h12v2.2L8 13 2 5.7V3.5Z" fill="currentColor"/></svg><span>Klaviyo</span></div>
-      <nav class="k-nav-list">
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7.2 8 3l5 4.2V13H9.5V9.5h-3V13H3V7.2Z"/></svg>Home</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9v7h-9zM6 8h4"/></svg>Composer</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10v7H3zM5.5 7h5M5.5 9.5h3.5"/></svg>Campaigns</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v3H4zM4 9.5h8v3H4zM8 6.5v3"/></svg>Flows</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4h9v8h-9zM6 7h4"/></svg>Forms</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="6.5" r="2"/><path d="M3.5 12c.4-1.8 1.6-2.7 2.5-2.7S8.1 10.2 8.5 12M10 7.2a1.7 1.7 0 1 0 0-3.2M10.4 12c.3-1.3 1.1-2 2.1-2"/></svg>Audience</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3.5h8v9H4zM6 6h4M6 8.5h4M6 11h2.5"/></svg>Content</button>
-        <button type="button" class="k-nav-item" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5V8M7 12.5V5M10.5 12.5V7M14 12.5V3.5"/></svg>Analytics</button>
-        <button type="button" class="k-nav-item"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 2.8v1.4M8 11.8v1.4M2.8 8h1.4M11.8 8h1.4M4.2 4.2l1 1M10.8 10.8l1 1M11.8 4.2l-1 1M5.2 10.8l-1 1"/></svg>Settings</button>
-      </nav>
-      <div class="k-account"><span class="k-avatar" aria-hidden="true">T</span><strong>Terraza</strong></div>
-    </aside>
-    <div class="k-stage">
-      <div class="k-mobile"><span class="k-avatar" aria-hidden="true">T</span><strong>Terraza</strong><span>Analytics</span></div>
-      <div class="k-top">
-        <div class="k-crumb"><strong>Compare attribution models</strong><span>Analytics · Last 30 days</span></div>
+  <div class="k-app k-attr-app">
+    <div class="k-mobile"><span class="k-avatar" aria-hidden="true">T</span><strong>Terraza</strong><span>Analytics</span></div>
+    <div class="k-attr-peek">Settings</div>
+    <div class="k-sheet">
+      <div class="k-sheet-h">
+        <strong>Compare attribution models</strong>
         <div class="k-actions">
-          <button type="button" class="k-btn secondary">Cancel</button>
-          <button type="button" class="k-btn">Save</button>
+          <button type="button" class="k-btn secondary" data-cancel>Cancel</button>
+          <button type="button" class="k-btn" data-apply disabled aria-disabled="true">Apply settings</button>
         </div>
       </div>
-      <div class="k-attr">
+      <div class="k-toolbar">
+        <button type="button" class="k-select">Placed Order</button>
+        <button type="button" class="k-iconbtn" aria-label="About placed order"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2"/><path d="M8 7.2v3.2M8 5.4h.01"/></svg></button>
+        <select class="k-select" aria-label="Date range">
+          <option>Last 7 days</option>
+          <option selected>Last 30 days</option>
+        </select>
+        <div class="k-seg">
+          <button type="button" data-metric="revenue" aria-pressed="true">Revenue</button>
+          <button type="button" data-metric="conversions" aria-pressed="false">Conversions</button>
+        </div>
+      </div>
+      <div class="k-attr-body">
         <div class="k-attr-main">
-          <div class="k-compare">
-            <div class="k-card"><span class="k">Current · Last touch</span><span class="v" data-base-total>$167,000</span></div>
-            <div class="k-card"><span class="k">Preview</span><span class="v" data-prev-total>$167,000</span></div>
-          </div>
-          <div class="k-delta flat" data-delta>0.0%</div>
-          <div class="k-abars">
-            <div>
-              <div>Email</div>
-              <div class="k-dual">
-                <div class="ln"><span>Current</span><div class="k-track"><div class="k-fill base" data-base-fill="Email"></div></div><span class="k-num" data-base-val="Email">$92,400</span></div>
-                <div class="ln"><span>Preview</span><div class="k-track"><div class="k-fill" data-prev-fill="Email"></div></div><span class="k-num" data-prev-val="Email">$78,200</span></div>
+          <div class="k-pair">
+            <article class="k-mcard">
+              <h3>Current model</h3>
+              <div class="k-k3">
+                <div><span class="k">Klaviyo attributed revenue</span><span class="v" data-cur-klaviyo>$142K</span><span class="p" data-cur-klaviyo-pct>9.07% of total</span></div>
+                <div><span class="k">Non-Klaviyo attributed revenue</span><span class="v" data-cur-non>$0</span><span class="p" data-cur-non-pct>0.00% of total</span></div>
+                <div><span class="k">Unattributed revenue</span><span class="v" data-cur-unattr>$1.43M</span><span class="p" data-cur-unattr-pct>90.93% of total</span></div>
               </div>
-            </div>
-            <div>
-              <div>SMS</div>
-              <div class="k-dual">
-                <div class="ln"><span>Current</span><div class="k-track"><div class="k-fill base" data-base-fill="SMS"></div></div><span class="k-num" data-base-val="SMS">$38,200</span></div>
-                <div class="ln"><span>Preview</span><div class="k-track"><div class="k-fill" data-prev-fill="SMS"></div></div><span class="k-num" data-prev-val="SMS">$41,800</span></div>
+              <div class="k-stack"><p class="sl">All revenue</p><div class="k-sbar"><i class="b" data-cur-all-b></i><i class="t" data-cur-all-t></i><i class="g" data-cur-all-g></i></div>
+                <div class="k-legend"><button type="button" class="k-check" aria-pressed="true"><span class="k-box"></span>Klaviyo</button><button type="button" class="k-check teal" aria-pressed="true"><span class="k-box"></span>Non-Klaviyo</button><button type="button" class="k-check gray" aria-pressed="true"><span class="k-box"></span>Unattributed</button></div>
               </div>
-            </div>
-            <div>
-              <div>Push</div>
-              <div class="k-dual">
-                <div class="ln"><span>Current</span><div class="k-track"><div class="k-fill base" data-base-fill="Push"></div></div><span class="k-num" data-base-val="Push">$11,600</span></div>
-                <div class="ln"><span>Preview</span><div class="k-track"><div class="k-fill" data-prev-fill="Push"></div></div><span class="k-num" data-prev-val="Push">$16,400</span></div>
+              <div class="k-stack"><p class="sl">Klaviyo Email</p><div class="k-sbar"><i class="b" data-cur-email-b></i><i class="g" data-cur-email-g></i></div>
+                <div class="k-legend"><button type="button" class="k-check" aria-pressed="true"><span class="k-box"></span>Klaviyo Email</button><button type="button" class="k-check gray" aria-pressed="true"><span class="k-box"></span>Non-Klaviyo and unattributed</button></div>
               </div>
-            </div>
-            <div>
-              <div>Paid social</div>
-              <div class="k-dual">
-                <div class="ln"><span>Current</span><div class="k-track"><div class="k-fill base" data-base-fill="Paid Social"></div></div><span class="k-num" data-base-val="Paid Social">$24,800</span></div>
-                <div class="ln"><span>Preview</span><div class="k-track"><div class="k-fill" data-prev-fill="Paid Social"></div></div><span class="k-num" data-prev-val="Paid Social">$30,600</span></div>
+              <div class="k-stack"><p class="sl">Klaviyo Campaigns / Flows</p><div class="k-sbar"><i class="b" data-cur-cf-b></i><i class="t" data-cur-cf-t></i><i class="g" data-cur-cf-g></i></div>
+                <div class="k-legend"><button type="button" class="k-check" aria-pressed="true"><span class="k-box"></span>Klaviyo Campaigns</button><button type="button" class="k-check teal" aria-pressed="true"><span class="k-box"></span>Klaviyo Flows</button><button type="button" class="k-check gray" aria-pressed="true"><span class="k-box"></span>Non-Klaviyo and unattributed</button></div>
               </div>
-            </div>
+            </article>
+            <article class="k-mcard">
+              <h3>Preview model</h3>
+              <div class="k-k3">
+                <div><span class="k">Klaviyo attributed revenue</span><span class="v" data-prev-klaviyo>$142K</span><span class="p" data-prev-klaviyo-pct>9.07% of total</span></div>
+                <div><span class="k">Non-Klaviyo attributed revenue</span><span class="v" data-prev-non>$0</span><span class="p" data-prev-non-pct>0.00% of total</span></div>
+                <div><span class="k">Unattributed revenue</span><span class="v" data-prev-unattr>$1.43M</span><span class="p" data-prev-unattr-pct>90.93% of total</span></div>
+              </div>
+              <div class="k-stack"><p class="sl">All revenue</p><div class="k-sbar"><i class="b" data-prev-all-b></i><i class="t" data-prev-all-t></i><i class="g" data-prev-all-g></i></div>
+                <div class="k-legend"><button type="button" class="k-check" aria-pressed="true"><span class="k-box"></span>Klaviyo</button><button type="button" class="k-check teal" aria-pressed="true"><span class="k-box"></span>Non-Klaviyo</button><button type="button" class="k-check gray" aria-pressed="true"><span class="k-box"></span>Unattributed</button></div>
+              </div>
+              <div class="k-stack"><p class="sl">Klaviyo Email</p><div class="k-sbar"><i class="b" data-prev-email-b></i><i class="g" data-prev-email-g></i></div>
+                <div class="k-legend"><button type="button" class="k-check" aria-pressed="true"><span class="k-box"></span>Klaviyo Email</button><button type="button" class="k-check gray" aria-pressed="true"><span class="k-box"></span>Non-Klaviyo and unattributed</button></div>
+              </div>
+              <div class="k-stack"><p class="sl">Klaviyo Campaigns / Flows</p><div class="k-sbar"><i class="b" data-prev-cf-b></i><i class="t" data-prev-cf-t></i><i class="g" data-prev-cf-g></i></div>
+                <div class="k-legend"><button type="button" class="k-check" aria-pressed="true"><span class="k-box"></span>Klaviyo Campaigns</button><button type="button" class="k-check teal" aria-pressed="true"><span class="k-box"></span>Klaviyo Flows</button><button type="button" class="k-check gray" aria-pressed="true"><span class="k-box"></span>Non-Klaviyo and unattributed</button></div>
+              </div>
+            </article>
           </div>
-          <span class="k-label">Top campaigns</span>
-          <table class="k-table">
-            <thead><tr><th>Campaign</th><th>Current</th><th>Preview</th><th>Change</th></tr></thead>
-            <tbody data-camp-body>
-              <tr><td>Spring linen drop</td><td>$48,620</td><td>$44,180</td><td class="k-down">-$4,440</td></tr>
-              <tr><td>Abandoned Cart Flow</td><td>$42,180</td><td>$38,940</td><td class="k-down">-$3,240</td></tr>
-              <tr><td>VIP Early Access</td><td>$21,460</td><td>$23,180</td><td class="k-up">+$1,720</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="k-attr-side">
-          <div class="k-side-block">
-            <h3>Models</h3>
-            <p class="k-muted">Adjust the preview settings to compare changes.</p>
-            <div class="k-pills" style="margin-top:8px">
-              <button type="button" class="k-pill" data-model="last-touch" aria-pressed="false">Last touch</button>
-              <button type="button" class="k-pill" data-model="linear" aria-pressed="false">Linear</button>
-              <button type="button" class="k-pill" data-model="time-decay" aria-pressed="false">Time decay</button>
-              <button type="button" class="k-pill" data-model="data-driven" aria-pressed="true">Data-driven</button>
-            </div>
-          </div>
-          <div class="k-side-block">
-            <h3>Attribution windows</h3>
-            <span class="k-label">Email</span>
-            <div class="k-pills">
-              <button type="button" class="k-pill" data-email-win="5d" aria-pressed="true">5 days</button>
-              <button type="button" class="k-pill" data-email-win="7d" aria-pressed="false">7 days</button>
-              <button type="button" class="k-pill" data-email-win="14d" aria-pressed="false">14 days</button>
-            </div>
-            <span class="k-label" style="margin-top:8px">SMS</span>
-            <div class="k-pills">
-              <button type="button" class="k-pill" data-sms-win="24h" aria-pressed="true">24 hours</button>
-              <button type="button" class="k-pill" data-sms-win="72h" aria-pressed="false">72 hours</button>
-            </div>
-          </div>
-          <div class="k-side-block">
-            <h3>Tracking and reporting data</h3>
-            <button type="button" class="k-check" data-bots aria-pressed="true">
-              <span class="k-box" aria-hidden="true"></span>
-              <span><strong>Exclude Apple MPP and bot clicks</strong><br><span class="k-muted">Removes inflated opens and automated clicks from attributed revenue.</span></span>
-            </button>
+          <div class="k-high">
+            <h3>Comparison highlights</h3>
+            <table class="k-table">
+              <thead><tr><th>Campaign</th><th>Current model</th><th>Preview model</th><th>Change</th></tr></thead>
+              <tbody>
+                <tr><td>Spring linen drop</td><td class="k-num" data-camp-current>$142,000</td><td class="k-num" data-camp-preview>$142,000</td><td class="k-num k-delta" data-camp-change>$0  0.00%</td></tr>
+                <tr><td>Abandoned Cart Flow</td><td class="k-num">$42,180</td><td class="k-num">$42,180</td><td class="k-num">$0  0.00%</td></tr>
+                <tr><td>VIP Early Access</td><td class="k-num">$21,460</td><td class="k-num">$21,460</td><td class="k-num">$0  0.00%</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
+        <aside class="k-attr-side">
+          <h3>Models</h3>
+          <p class="k-muted">Adjust the preview settings to compare changes.</p>
+          <div class="k-seg" style="margin-top:10px">
+            <button type="button" data-tab="current" aria-pressed="false">Current</button>
+            <button type="button" data-tab="preview" aria-pressed="true">Preview</button>
+          </div>
+          <div data-current-note hidden inert>
+            <p class="k-muted" style="margin-top:12px">Current settings stay on last touch until you apply a preview.</p>
+          </div>
+          <div data-preview-controls>
+            <div class="k-side-block">
+              <strong>Attribution model</strong>
+              <p class="k-muted">Determine how to assign credit to touchpoints in conversion journeys.</p>
+              <label class="k-label" for="attr-model" style="margin-top:8px">Model</label>
+              <select class="k-select" id="attr-model" data-model style="width:100%">
+                <option value="last-touch">Last touch</option>
+                <option value="data-driven">Data-driven</option>
+                <option value="linear">Linear</option>
+                <option value="time-decay">Time decay</option>
+              </select>
+            </div>
+            <div class="k-side-block">
+              <strong>Attribution windows</strong>
+              <p class="k-muted">Determine the time frame leading up to a conversion to give credit to.</p>
+              <div class="k-rowcheck"><button type="button" class="k-check" aria-pressed="true" aria-label="Opened email"><span class="k-box"></span></button><span>Opened email</span><input class="k-mini" data-open-win type="number" min="1" value="5" aria-label="Opened email window"><select class="k-unit" aria-label="Opened email unit"><option>Days</option></select></div>
+              <div class="k-rowcheck"><button type="button" class="k-check" aria-pressed="true" aria-label="Clicked email"><span class="k-box"></span></button><span>Clicked email</span><input class="k-mini" data-click-win type="number" min="1" value="5" aria-label="Clicked email window"><select class="k-unit" aria-label="Clicked email unit"><option>Days</option></select></div>
+              <div class="k-rowcheck"><button type="button" class="k-check" aria-pressed="true" aria-label="Delivered text message"><span class="k-box"></span></button><span>Delivered text message</span><input class="k-mini" data-sms-win type="number" min="1" value="12" aria-label="Delivered text window"><select class="k-unit" aria-label="Delivered text unit"><option>Hours</option></select></div>
+            </div>
+            <div class="k-side-block">
+              <strong>Tracking and reporting data</strong>
+              <button type="button" class="k-check" data-bots aria-pressed="true" style="margin-top:8px"><span class="k-box"></span><span>Exclude bot clicks</span></button>
+              <button type="button" class="k-check" data-mpp aria-pressed="false"><span class="k-box"></span><span>Exclude Apple MPP opens</span></button>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </div>
