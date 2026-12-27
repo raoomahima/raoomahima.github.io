@@ -94,19 +94,18 @@
     .body-text a:visited {
       color: var(--ink);
       text-decoration-line: underline;
-      text-decoration-thickness: 1.5px;
+      text-decoration-thickness: 1px;
       text-underline-offset: 3px;
-      text-decoration-color: #aaaaaa;
-      text-decoration-skip-ink: none;
+      text-decoration-color: #d4d4d4;
+      text-decoration-skip-ink: auto;
+      transition: text-decoration-color 160ms ease;
     }
     .body-text a:hover,
     .body-text a:active,
-    .body-text a:focus-visible,
-    .body-text a.is-on {
+    .body-text a:focus-visible {
       color: var(--ink);
-      text-decoration-thickness: 3px;
+      text-decoration-thickness: 1px;
       text-decoration-color: var(--ink);
-      -webkit-text-stroke: 0.4px var(--ink);
     }
     .body-text a:focus-visible {
       outline: 1px solid var(--ink);
