@@ -25,7 +25,7 @@
       if(!group||!toggle||!sub)return;
       group.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open?'true':'false');
-      toggle.setAttribute('aria-label', open?'Hide Designing the experience sections':'Show Designing the experience sections');
+      toggle.setAttribute('aria-label', open?'Hide What I built sections':'Show What I built sections');
       if(open)sub.removeAttribute('inert');
       else sub.setAttribute('inert','');
     }
