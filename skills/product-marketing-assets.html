@@ -11,8 +11,13 @@
 </head>
 <body>
 
-<nav class="toc-rail" aria-label="Back">
+<nav class="toc-rail" aria-label="On this page">
   <p class="back back-rail"><a href="../#panel-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+  <ol class="toc-list">
+    <li><a href="#installation" class="toc-link">Installation</a></li>
+    <li><a href="#usage" class="toc-link">Usage</a></li>
+    <li><a href="#the-skill" class="toc-link">The skill</a></li>
+  </ol>
 </nav>
 
 <article class="case">
@@ -25,7 +30,7 @@
 </header>
 
   <section>
-    <h2>Installation</h2>
+    <h2 id="installation">Installation</h2>
     <ol>
       <li>Save the skill below as <code>SKILL.md</code> inside a folder named <code>product-marketing-assets</code>.</li>
       <li><strong>Claude desktop:</strong> zip the folder, rename it to <code>product-marketing-assets.skill</code>, and add it under Settings &gt; Skills.</li>
@@ -34,7 +39,7 @@
     </ol>
   </section>
   <section>
-    <h2>Usage</h2>
+    <h2 id="usage">Usage</h2>
     <p>Name the feature and where the assets will be used. It returns screenshots, GIFs when you ask for them, and a Figma link.</p>
 <pre><code>/product-marketing-assets the results page for the release note</code></pre>
 <pre><code>/product-marketing-assets a three-shot set and Figma file for the launch post</code></pre>
@@ -42,7 +47,7 @@
 <pre><code>retake the hero shot with cleaner demo data and update the Figma file</code></pre>
   </section>
   <section>
-    <h2>The skill</h2>
+    <h2 id="the-skill">The skill</h2>
     <div class="skill-actions">
       <button type="button" id="copy-skill">Copy</button>
       <button type="button" id="download-skill">Download SKILL.md</button>
@@ -155,5 +160,6 @@ For a launch, offer three screenshots: the hero (the finished result), the befor
       });
     })();
   </script>
+<script src="../case-study.js"></script>
 </body>
 </html>

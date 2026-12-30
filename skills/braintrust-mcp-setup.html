@@ -11,8 +11,12 @@
 </head>
 <body>
 
-<nav class="toc-rail" aria-label="Back">
+<nav class="toc-rail" aria-label="On this page">
   <p class="back back-rail"><a href="../#panel-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+  <ol class="toc-list">
+    <li><a href="#installation" class="toc-link">Installation</a></li>
+    <li><a href="#usage" class="toc-link">Usage</a></li>
+  </ol>
 </nav>
 
 <article class="case">
@@ -25,7 +29,7 @@
 </header>
 
   <section>
-    <h2>Installation</h2>
+    <h2 id="installation">Installation</h2>
     <ol>
       <li><strong>Pick your endpoint.</strong> US: <code>https://api.braintrust.dev/mcp</code>. EU: <code>https://api-eu.braintrust.dev/mcp</code>. BYOC: copy the MCP URL from Settings &gt; Data plane in Braintrust.</li>
       <li><strong>Add the server in Claude.</strong> Use HTTP transport. Claude Code: <code>claude mcp add --transport http braintrust https://api.braintrust.dev/mcp</code> Claude chat and Cowork: add a custom connector with the endpoint URL. <a href="https://claude.com/docs/connectors/custom/add-unlisted" target="_blank" rel="noopener noreferrer">Claude guide</a> · <a href="https://docs.braintrust.dev/integrations/developer-tools/claude-cowork" target="_blank" rel="noopener noreferrer">Braintrust guide</a></li>
@@ -36,7 +40,7 @@
     </ol>
   </section>
   <section>
-    <h2>Usage</h2>
+    <h2 id="usage">Usage</h2>
     <p>Swap in your agent or feature area for <code>[agent]</code>. Each prompt pulls real user messages from your logs.</p>
 <pre><code>1. SURFACE &quot;DO IT FOR ME&quot; ACTIONS
 
@@ -56,5 +60,6 @@ What are users asking [agent] to create from scratch? Break down creation reques
   </section>
 
 </article>
+<script src="../case-study.js"></script>
 </body>
 </html>

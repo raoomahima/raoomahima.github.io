@@ -11,8 +11,13 @@
 </head>
 <body>
 
-<nav class="toc-rail" aria-label="Back">
+<nav class="toc-rail" aria-label="On this page">
   <p class="back back-rail"><a href="../#panel-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+  <ol class="toc-list">
+    <li><a href="#installation" class="toc-link">Installation</a></li>
+    <li><a href="#usage" class="toc-link">Usage</a></li>
+    <li><a href="#the-skill" class="toc-link">The skill</a></li>
+  </ol>
 </nav>
 
 <article class="case">
@@ -25,7 +30,7 @@
 </header>
 
   <section>
-    <h2>Installation</h2>
+    <h2 id="installation">Installation</h2>
     <ol>
       <li>Save the skill below as <code>SKILL.md</code> inside a folder named <code>weekly-design-showcase</code>.</li>
       <li><strong>Claude desktop:</strong> zip the folder, rename it to <code>weekly-design-showcase.skill</code>, and add it under Settings &gt; Skills.</li>
@@ -35,14 +40,14 @@
     </ol>
   </section>
   <section>
-    <h2>Usage</h2>
+    <h2 id="usage">Usage</h2>
     <p>Run it Thursday afternoon. It drafts for review and never auto-sends.</p>
 <pre><code>/weekly-design-showcase</code></pre>
 <pre><code>/weekly-design-showcase showcase the onboarding project instead</code></pre>
 <pre><code>make it lean mode</code></pre>
   </section>
   <section>
-    <h2>The skill</h2>
+    <h2 id="the-skill">The skill</h2>
     <div class="skill-actions">
       <button type="button" id="copy-skill">Copy</button>
       <button type="button" id="download-skill">Download SKILL.md</button>
@@ -295,5 +300,6 @@ If you approve, draft the post into **{{CHANNEL_NAME}}** (channel ID `{{CHANNEL_
       });
     })();
   </script>
+<script src="../case-study.js"></script>
 </body>
 </html>

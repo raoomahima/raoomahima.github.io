@@ -11,8 +11,13 @@
 </head>
 <body>
 
-<nav class="toc-rail" aria-label="Back">
+<nav class="toc-rail" aria-label="On this page">
   <p class="back back-rail"><a href="../#panel-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+  <ol class="toc-list">
+    <li><a href="#installation" class="toc-link">Installation</a></li>
+    <li><a href="#usage" class="toc-link">Usage</a></li>
+    <li><a href="#the-skill" class="toc-link">The skill</a></li>
+  </ol>
 </nav>
 
 <article class="case">
@@ -25,7 +30,7 @@
 </header>
 
   <section>
-    <h2>Installation</h2>
+    <h2 id="installation">Installation</h2>
     <ol>
       <li>Copy or download the skill below and save it as <code>SKILL.md</code> inside a folder named <code>daily-todos</code>.</li>
       <li><strong>Claude desktop:</strong> zip the <code>daily-todos</code> folder, rename it to <code>daily-todos.skill</code>, and add it under Settings &gt; Skills.</li>
@@ -35,14 +40,14 @@
     </ol>
   </section>
   <section>
-    <h2>Usage</h2>
+    <h2 id="usage">Usage</h2>
     <p>Use it at the start of your day, or any time you feel buried and want one list to work from. For example:</p>
 <pre><code>/daily-todos</code></pre>
 <pre><code>/daily-todos what&#x27;s still waiting on me in Slack? put those first</code></pre>
 <pre><code>/daily-todos add &quot;send Q4 roadmap draft&quot; to my running list</code></pre>
   </section>
   <section>
-    <h2>The skill</h2>
+    <h2 id="the-skill">The skill</h2>
     <div class="skill-actions">
       <button type="button" id="copy-skill">Copy</button>
       <button type="button" id="download-skill">Download SKILL.md</button>
@@ -141,5 +146,6 @@ Persistent file: {{RUNNING_LIST_PATH}} (create it if missing) with sections: To-
       });
     })();
   </script>
+<script src="../case-study.js"></script>
 </body>
 </html>
