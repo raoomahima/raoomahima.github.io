@@ -1,212 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slack message cleanup</title>
-  <link rel="icon" type="image/png" href="../MR_logo.png" />
-  <link rel="apple-touch-icon" href="../MR_logo.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg:    #ffffff;
-      --ink:   #000000;
-      --mid:   #555555;
-      --light: #aaaaaa;
-    }
-
-    html { font-size: 18px; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    main {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 72px 40px 120px;
-    }
-
-    .back {
-      font-size: 0.9rem;
-      margin-bottom: 48px;
-    }
-    .back a,
-    .back a:visited {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .back a svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      display: block;
-    }
-    .back a span {
-      text-decoration: underline;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--light);
-    }
-    .back a:hover span,
-    .back a:focus-visible span {
-      color: var(--ink);
-      text-decoration-color: var(--ink);
-    }
-    .back a:focus-visible {
-      outline: 1px solid var(--ink);
-      outline-offset: 3px;
-    }
-
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.3;
-      margin-bottom: 28px;
-    }
-
-    h2 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 36px 0 14px;
-    }
-
-    p {
-      font-size: 0.9rem;
-      font-weight: 400;
-      line-height: 1.75;
-      margin-bottom: 14px;
-    }
-
-    ol {
-      font-size: 0.9rem;
-      font-weight: 400;
-      line-height: 1.75;
-      padding-left: 1.25em;
-      margin: 0 0 14px;
-    }
-    li + li { margin-top: 10px; }
-
-    strong { font-weight: 600; }
-
-    ol a,
-    ol a:visited {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--light);
-    }
-    ol a:hover,
-    ol a:focus-visible {
-      color: var(--ink);
-      text-decoration-color: var(--ink);
-    }
-    ol a:focus-visible {
-      outline: 1px solid var(--ink);
-      outline-offset: 3px;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      color: var(--ink);
-    }
-
-    pre {
-      font-size: 0.82rem;
-      line-height: 1.6;
-      color: var(--ink);
-      background: #f7f7f7;
-      border-radius: 8px;
-      padding: 16px 18px;
-      margin: 0 0 14px;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    pre code { font-size: inherit; }
-
-    .skill-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 14px;
-    }
-    .skill-actions button {
-      appearance: none;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink);
-      background: var(--bg);
-      border: 1px solid #ececec;
-      border-radius: 999px;
-      padding: 6px 12px;
-      cursor: pointer;
-    }
-    .skill-actions button:hover,
-    .skill-actions button:focus-visible {
-      border-color: var(--ink);
-    }
-    .skill-actions button:focus-visible {
-      outline: 1px solid var(--ink);
-      outline-offset: 3px;
-    }
-
-    @media (max-width: 900px) {
-      html { font-size: 17px; }
-      main { max-width: 540px; padding: 56px 32px 96px; }
-    }
-
-    @media (max-width: 600px) {
-      html { font-size: 16px; }
-      main { max-width: 100%; padding: 40px 20px 64px; }
-      h1 { font-size: 1.25rem; }
-      h2 { font-size: 0.85rem; }
-      p, .back, ol { font-size: 0.85rem; }
-    }
-
-    @media (max-width: 380px) {
-      html { font-size: 15px; }
-      main { padding: 32px 16px 56px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slack message cleanup</title>
+<link rel="icon" type="image/png" href="../MR_logo.png">
+<link rel="apple-touch-icon" href="../MR_logo.png">
+<link rel="stylesheet" href="../case-study.css">
+<link rel="stylesheet" href="../skills.css">
 </head>
 <body>
-  <main>
-    <p class="back"><a href="../#panel-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mahima Rao</span></a></p>
-    <h1>Slack message cleanup</h1>
-    <p>Turns rough, typo-filled drafts into messages in your own voice: warm, direct, and easy to act on.</p>
 
-    <h2>Installation</h2>
+<nav class="toc-rail" aria-label="On this page">
+  <p class="back back-rail"><a href="../#panel-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+  <ol class="toc-list">
+    <li><a href="#installation" class="toc-link">Installation</a></li>
+    <li><a href="#usage" class="toc-link">Usage</a></li>
+    <li><a href="#the-skill" class="toc-link">The skill</a></li>
+  </ol>
+</nav>
+
+<article class="case">
+
+<p class="back"><a href="../#panel-skills"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to home</span></a></p>
+
+<header class="overview">
+  <h1>Slack message cleanup</h1>
+  <p class="lede">Turns rough, typo-filled drafts into messages in your own voice: warm, direct, and easy to act on.</p>
+</header>
+
+  <section>
+    <h2 id="installation">Installation</h2>
     <ol>
       <li>Save the skill below as <code>SKILL.md</code> inside a folder named <code>slack-message-cleanup</code>.</li>
       <li><strong>Claude desktop:</strong> zip the folder, rename it to <code>slack-message-cleanup.skill</code>, and add it under Settings &gt; Skills.</li>
       <li><strong>Claude Code:</strong> place the folder at <code>~/.claude/skills/slack-message-cleanup/</code>.</li>
       <li>Edit the voice rules so they match how you write. Swap in your own greetings, emoji and message patterns.</li>
     </ol>
-
-    <h2>Usage</h2>
+  </section>
+  <section>
+    <h2 id="usage">Usage</h2>
     <p>Paste a rough draft, or describe the message you need. It never sends anything on its own.</p>
 <pre><code>clean up this slack message: [paste draft]</code></pre>
 <pre><code>write a slack to the team about the book club vote</code></pre>
 <pre><code>polish this feedback on the exploration</code></pre>
-
-    <h2>The skill</h2>
+  </section>
+  <section>
+    <h2 id="the-skill">The skill</h2>
     <div class="skill-actions">
       <button type="button" id="copy-skill">Copy</button>
       <button type="button" id="download-skill">Download SKILL.md</button>
@@ -276,8 +116,11 @@ Tag owners, say plainly that support/customer impact is growing, name what is of
 - No em dashes; typos fixed; links preserved.
 - Length matches the type: short stays short.
 </code></pre>
-  </main>
-  <script>
+  </section>
+
+</article>
+
+<script>
     (function () {
       var code = document.getElementById('skill-md');
       var copyBtn = document.getElementById('copy-skill');
@@ -331,5 +174,6 @@ Tag owners, say plainly that support/customer impact is growing, name what is of
       });
     })();
   </script>
+<script src="../case-study.js"></script>
 </body>
 </html>
